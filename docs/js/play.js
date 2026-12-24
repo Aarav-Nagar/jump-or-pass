@@ -46,13 +46,14 @@ export function play(root, { MOMENTS, PARAMS, announce, go, phone }) {
     const yours = done ? row('you', choice === 'jump' ? `You jumped at ${now}` : `You passed ${now}`, '', cells((i) => `<div class="cell" role="cell">${i === at ? (choice === 'pass' ? mark('-', 2, { cls: 'pen' }) : '<b>Jump</b>') : ''}</div>`))
       : small ? '' : row('you', 'Your call', '', cells((i) => `<div class="cell" role="cell">${i === at ? btn.jump : i === at + 1 ? btn.pass : ''}</div>`));
 
-    const rivals = m.field.filter((r) => r.name !== m.athlete).map((r) => ({ ...r, s: standing(r.cells, at) }));
+    const upto = (r) => (m.seen?.includes(r.name) ? at + 1 : at); // what was on the sheet when the athlete had to decide
+    const rivals = m.field.filter((r) => r.name !== m.athlete).map((r) => ({ ...r, s: standing(r.cells, upto(r)) }));
     if (!done) rivals.sort((a, b) => b.s[0] - a.s[0] || a.s[1] - b.s[1] || a.s[2] - b.s[2] || a.name.localeCompare(b.name)); // order at the time, so the ending stays hidden
     const sheet = `<div class="sheet" role="table" aria-label="Results sheet" style="--cols:${cols}">
       ${row('head', 'Athlete', 'Best', cells((i) => `<div class="cell ${wide(i) ? 'open' : ''}" role="columnheader">${fmt(hs[i])}</div>`))}
       <div class="me" role="rowgroup">${row('line', m.athlete, best(done ? m.after : m.before, hs), mineRow)}${yours}</div>
       ${done || !small ? '' : `</div>${side()}<div class="sheet" role="table" aria-label="The others" style="--cols:${cols}">`}
-      <div class="rivals" role="rowgroup">${rivals.map((r, q) => row('', r.name, best(r.cells, hs, done ? 99 : at), cells((i) => { const c = i < at || done ? r.cells[i] : ''; return cell(c, marks(c, q * 5 + i * 3 + (q >> 1))); }))).join('')}</div></div>`;
+      <div class="rivals" role="rowgroup">${rivals.map((r, q) => row('', r.name, best(r.cells, hs, done ? 99 : upto(r)), cells((i) => { const c = i < upto(r) || done ? r.cells[i] : ''; return cell(c, marks(c, q * 5 + i * 3 + (q >> 1))); }))).join('')}</div></div>`;
     function side() {
       const cm = (a, b) => Math.round(Math.abs(hs[a] - hs[b]) * 100), rows = hs.map((h, i) => ({ h, label: fmt(h), kind: i === at ? 'now' : i === at + 1 ? 'next' : '', note: i === at ? `missed ${times(here)}` : i === at + 1 ? `next, ${cm(at, at + 1)} cm higher` : i < at ? (m.before[i].endsWith('o') ? 'cleared' : m.before[i].includes('-') ? 'passed' : '') : '' }));
       return `<div class="scale">${strip(rows, m.event === 'HJ' ? { m: 0.05, text: '5 cm' } : { m: 0.2, text: '20 cm' })}${small ? legend(shown) : ''}</div>`;
@@ -70,7 +71,7 @@ export function play(root, { MOMENTS, PARAMS, announce, go, phone }) {
         <div class="did"><div><h2>You ${verb[choice]}. ${same ? `So did ${m.short}.` : `${m.short} ${verb[m.did]}.`}</h2><p>${m.note}</p></div><div class="dock"><button class="solid" data-next>${goNext}</button></div></div>
         ${legend()}${sheet}
         <p class="fine">${from ? `Bars below ${fmt(hs[from])} are left off. ` : ''}${m.left ? m.left + ' ' : ''}${m.source ? `Results: <a href="${m.source}">source page</a>.` : ''}</p>`
-      : `<div class="top"><div class="ask"><h1><span>You are ${m.athlete}.</span> <span>${status}</span> <span>${one ? 'One jump left' : 'Two jumps left'}.</span></h1><p>Take ${one ? 'it' : 'one'} at ${now}, or carry ${one ? 'it' : 'both'} to ${next}?</p><p class="stake">${m.stake} <span>Three misses in a row and you are out.</span></p>${small ? '' : legend(shown)}</div>${small ? '' : side()}</div>
+      : `<div class="top"><div class="ask"><h1><span>You are ${m.athlete}.</span> <span>${status}</span> <span>${one ? 'One jump left' : 'Two jumps left'}.</span></h1><p>Jump again at ${now}, or skip it and use ${one ? 'your last jump' : 'both jumps'} at ${next}?</p><p class="stake">${m.stake} <span>Three misses in a row and you are out.</span></p>${small ? '' : legend(shown)}</div>${small ? '' : side()}</div>
         ${sheet}${small ? `<p class="fine">${from ? `Bars below ${fmt(hs[from])} are left off.` : ''}</p><div class="dock two">${btn.jump}${btn.pass}</div>` : ''}`);
     return text;
   }

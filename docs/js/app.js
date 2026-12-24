@@ -2,7 +2,6 @@
 import * as DATA from '../data.js';
 import { play } from './play.js';
 import { meet } from './meet.js';
-import { tally, mark } from './marks.js';
 
 const $ = (id) => document.getElementById(id), phone = matchMedia('(max-width:900px)');
 const announce = (t) => { $('say').textContent = ''; setTimeout(() => { $('say').textContent = t; }, 60); };
@@ -13,8 +12,8 @@ const P = play($('play-screen'), ctx), M = meet($('meet-screen'), ctx);
 /* What the cards show: every share as pen marks out of a hundred. A finding's unit reads "of ...". */
 function findings() {
   const num = (n) => n.toLocaleString('en'), F = DATA.FACTS;
-  $('found').innerHTML = DATA.FINDINGS.map((f) => `<section class="finding"><div><h2>${f.title}</h2><p>${f.text}</p><p class="key">${f.kind ? 'The blue length' : mark('o', 1)} is the share ${f.unit}. ${f.kind ? '' : mark('x', 1) + ' is the rest.'}</p></div>
-    <div class="bars ${f.kind ? 'lengths' : ''}" style="--b:${f.bars.length}">${f.bars.map((b, i) => `<div class="fig"><p><b>${b.label}</b> <strong>${Math.round(b.value)} in 100</strong> <span>${num(b.n)} moments</span></p>${f.kind ? `<i style="--v:${b.value}"></i>` : tally(Math.round(b.value), i * 9)}</div>`).join('')}</div></section>`).join('');
+  $('found').innerHTML = DATA.FINDINGS.map((f) => `<section class="finding"><div><h2>${f.title}</h2><p>${f.text}</p><p class="key">Blue is the share ${f.unit}.</p></div>
+    <div class="bars">${f.bars.map((b) => `<div class="fig"><p><b>${b.label}</b> <strong>${Math.round(b.value)} in 100</strong> <span>${num(b.n)} moments</span></p><i style="--v:${b.value}"></i></div>`).join('')}</div></section>`).join('');
   $('how-text').innerHTML = `<p>The chances come from ${num(F.attempts)} attempts on ${num(F.cards)} cards, in ${num(F.rounds)} championship rounds from ${F.first} to ${F.last}. They use the bars, the marks on the card so far, and whether a miss was carried up from a lower bar.</p>
     <p>We estimate every chance two ways. One lets jumpers tire as the attempts add up, the other does not. The numbers you see are the average. We name a side only when both agree and the gap is at least 3 in 100.</p>
     <p>We set the method on meets up to 2017 and tested it on 2018 to 2026. The table covers every year. Athletes choose when to pass, and only ${num(F.passes)} passes are in it, so those who passed may differ from those who stayed.</p>`;

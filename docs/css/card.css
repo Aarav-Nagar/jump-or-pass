@@ -101,7 +101,7 @@ select{height:44px;padding:0 8px;border:1px solid var(--rule);background:#fff}
 .call:focus-visible{outline-offset:-7px;outline-color:#fff}
 .you .cell:has(.call){border-left:0;padding:8px 4px}
 .solid{background:var(--pen);color:#fff;font-weight:700;font-size:var(--m);min-height:50px;padding:0 22px}
-.solid:hover{background:var(--ink)}
+@media(hover:hover) and (pointer:fine){.solid:hover{background:var(--ink)}}
 
 /* the answer */
 .answer{padding:6px 0 0 10px}
@@ -173,13 +173,15 @@ legend{padding:0;margin-bottom:3px;color:var(--soft)}
 #findings-screen>h1{padding:18px 0 14px 10px}
 .finding{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px;border-top:1px solid var(--ink);padding:18px 10px 24px}
 .finding h2,.how h2{font-size:var(--l);line-height:1.15;margin-bottom:8px}
-.bars.lengths{grid-template-columns:1fr;gap:14px}
-.lengths .fig p{gap:0 14px;display:grid;grid-template-columns:9em 6.5em 1fr;align-items:baseline;margin-bottom:5px}
-.lengths i{display:block;height:14px;background:linear-gradient(var(--pen),var(--pen)) 0/calc(var(--v)*1%) 100% no-repeat,var(--band)}
+.bars{grid-template-columns:1fr;gap:14px}
+.bars .fig p{gap:0 14px;display:grid;grid-template-columns:minmax(9em,14.5em) 6.5em 1fr;align-items:baseline;margin-bottom:5px}
+.bars .fig span{white-space:nowrap}
+.bars i{display:block;height:14px;background:linear-gradient(var(--pen),var(--pen)) 0/calc(var(--v)*1%) 100% no-repeat,var(--band)}
 .ask .stake{font-size:var(--s);margin-top:6px}
+.short small{display:block;font-size:14px;font-weight:500}
 .finding .key{margin-top:12px}
 .key .mk{--mk:15px;vertical-align:-2px;color:var(--pen)}
-.bars{display:grid;grid-template-columns:repeat(var(--b),minmax(0,1fr));gap:26px;align-items:start}
+.bars{display:grid;align-content:start}
 .fig p{line-height:1.25;margin-bottom:8px}
 .fig b{display:block;font-size:var(--m)}
 .fig strong{font-size:var(--l);font-weight:700;color:var(--pen);display:block}
@@ -272,7 +274,8 @@ legend{padding:0;margin-bottom:3px;color:var(--soft)}
   #findings-screen>h1{padding:14px 0 10px}
   .finding{grid-template-columns:1fr;gap:16px;padding:16px 0 22px}
   .bars{grid-template-columns:1fr;gap:18px}
-  .fig b,.fig strong{display:inline}
+  .bars .fig p{grid-template-columns:1fr auto;gap:0 12px}
+  .bars .fig strong{grid-row:1/3;grid-column:2;align-self:center}
   .how{padding:16px 0;grid-template-columns:1fr;gap:12px}
   .how h2{margin:0}
 }

@@ -121,7 +121,7 @@
  ],
  "bars3": [
   {
-   "label": "Passing was better",
+   "label": "Our numbers favoured passing",
    "value": 28.9,
    "n": 339
   },
@@ -131,7 +131,7 @@
    "n": 821
   },
   {
-   "label": "Jumping was better",
+   "label": "Our numbers favoured jumping",
    "value": 3.6,
    "n": 858
   }
@@ -139,8 +139,8 @@
  "findings": [
   {
    "title": "For your best height, jump.",
-   "text": "We checked 21,047 moments after a miss with a higher bar still to come. In our estimates, passing never gave the higher best on average. It only helped when the next bar was the one that mattered.",
-   "unit": "of moments where passing was the better choice",
+   "text": "We checked 21,047 moments after a miss with a higher bar still to come. In our estimates, passing never gave the higher best on average. It only helped when the next bar was the one that mattered, and then we count only gaps of at least 3 in 100.",
+   "unit": "of moments where our numbers favoured passing",
    "bars": [
     {
      "label": "Best height",
@@ -155,10 +155,9 @@
    ]
   },
   {
-   "title": "Passing works best for small steps.",
-   "kind": "bars",
-   "text": "In the pole vault, passing gave the better chance at the next bar about half the time when the bar went up 5 cm. When it went up 15 cm or more, that was rare.",
-   "unit": "of vault moments where passing gave the better chance at the next bar",
+   "title": "The smaller the step, the better a pass looks.",
+   "text": "In the pole vault, passing gave the better chance at the next bar about half the time when the bar went up 5 cm. When it went up 15 cm or more, that was rare. The 299 vault moments with other steps are left out.",
+   "unit": "of vault moments where our numbers favoured passing, by at least 3 in 100",
    "bars": [
     {
      "label": "5 cm",
@@ -180,10 +179,10 @@
   {
    "title": "Most finalists jumped even when our numbers favoured passing.",
    "text": "In 2,018 moments in finals, clearing this bar would not have moved the athlete up, but clearing the next one would. In 339 of them, our numbers favoured passing. 241 jumped anyway.",
-   "unit": "of athletes who passed",
+   "unit": "of moments where the athlete passed",
    "bars": [
     {
-     "label": "Passing was better",
+     "label": "Our numbers favoured passing",
      "value": 28.9,
      "n": 339
     },
@@ -193,7 +192,7 @@
      "n": 821
     },
     {
-     "label": "Jumping was better",
+     "label": "Our numbers favoured jumping",
      "value": 3.6,
      "n": 858
     }
