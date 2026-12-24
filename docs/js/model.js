@@ -1,7 +1,8 @@
 // Chance of clearing a bar, and the best use of the attempts that are left.
 // A card is a list of marks, one per height: '' not yet, 'o', 'xo', 'xxo', 'x', 'xx', 'xxx', '-', 'x-', 'xx-'.
-const G = (() => { // 15-point Gauss-Hermite rule for a standard normal, found by Newton steps
-  const n = 15, x = [], w = [];
+const G = rule(9);
+function rule(n) { // Gauss-Hermite rule for a standard normal, found by Newton steps
+  const x = [], w = [];
   for (let i = 0; i < n; i++) {
     let z = i < 1 ? Math.sqrt(2 * n + 1) - 1.85575 * (2 * n + 1) ** (-1 / 6) : i < 2 ? x[0] - 1.14 * n ** 0.426 / x[0] : i < 3 ? 1.86 * x[1] - 0.86 * x[0] : i < 4 ? 1.91 * x[2] - 0.91 * x[1] : 2 * x[i - 1] - x[i - 2], d;
     for (let k = 0; k < 40; k++) {
@@ -12,7 +13,7 @@ const G = (() => { // 15-point Gauss-Hermite rule for a standard normal, found b
     x[i] = z; w[i] = 2 / (d * d);
   }
   const t = w.reduce((a, b) => a + b); return { x: x.map((v) => v * Math.SQRT2), w: w.map((v) => v / t) };
-})();
+}
 const sig = (z) => 1 / (1 + Math.exp(-z));
 
 /** Turns a card into attempts in order. */
@@ -30,7 +31,7 @@ export function attempts(card) {
 
 export function make(p, opts = {}) {
   const sd = Math.exp(p.log_sd), k = Math.exp(p.log_slope), tire = opts.noTiring ? 0 : p.per_jump;
-  const chance = (g, dh, miss, n, carried) => sig(k * (p.mean + sd * G.x[g] - dh) + (miss === 1 ? p.second : miss === 2 ? p.third : 0) + (n === 0 ? p.first_jump : 0) + tire * n / 10 + (carried ? p.after_pass : 0));
+  const chance = (g, dh, miss, n, carried) => sig(k * (p.mean + sd * G.x[g] - dh) + (miss === 1 ? p.second : miss === 2 ? p.third : 0) + (n === 0 ? p.first_jump : 0) + tire * n / 10 + (carried ? p.after_pass + (miss === 2 ? p.after_pass_last || 0 : 0) : 0));
   const mix = (w, f) => w.reduce((s, v, g) => s + v * f(g), 0);
   const norm = (w) => { const t = w.reduce((a, b) => a + b); return w.map((v) => v / t); };
 
