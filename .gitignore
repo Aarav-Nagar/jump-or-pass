@@ -2,3 +2,6 @@ data/raw/
 __pycache__/
 an.mjs
 stories.mjs
+an*.mjs
+an*.py
+stories.mjs
