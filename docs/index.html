@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jump or Pass</title>
+<meta name="description" content="High jump and pole vault: after a miss, jump again at this bar or pass to the next?">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/card.css">
+</head>
+<body>
+<header class="band">
+  <b>Jump or Pass</b>
+  <nav aria-label="Screens"><a href="#play">Real moments</a><a href="#meet">Your meet</a><a href="#findings">What the cards show</a></nav>
+</header>
+<p id="say" class="sr" role="status"></p>
+<main>
+  <section id="play-screen" hidden></section>
+  <section id="meet-screen" hidden></section>
+  <section id="findings-screen" hidden>
+    <h1>What the cards show</h1>
+    <div id="found"></div>
+    <section class="how">
+      <h2>How it works</h2>
+      <div><div id="how-text"></div>
+      <p>Results come from Wikipedia’s championship pages, under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The lettering is Barlow Semi Condensed, under the <a href="fonts/OFL.txt">SIL Open Font License</a>. <a href="https://github.com/Aarav-Nagar/jump-or-pass">Read the code</a>.</p>
+      <p>S. P. Ladany worked on the best starting height for pole vaulters in 1975, and with M. Hersh on pole vault strategy in 1989. Aarav Nagar directed this project. Claude, an AI, wrote most of the code, the design and the text.</p></div>
+      <table id="check"></table>
+    </section>
+  </section>
+</main>
+<noscript>This page needs JavaScript to work out the chances.</noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
