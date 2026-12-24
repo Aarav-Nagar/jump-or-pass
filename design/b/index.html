@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jump or Pass</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <section id="words" aria-live="polite">
+    <div id="say">
+      <p id="who"></p>
+      <h1 id="head"></h1>
+      <p id="sub"></p>
+    </div>
+    <div id="odds" hidden></div>
+  </section>
+  <svg id="pit" aria-hidden="true"></svg>
+  <p id="note"></p>
+  <p id="zoomnote"></p>
+  <p id="card" class="sr"></p>
+  <button id="lift" type="button"></button>
+  <button id="jump" type="button"></button>
+  <button id="next" type="button" hidden></button>
+  <div id="grab" aria-hidden="true"></div>
+</main>
+<script src="data.js"></script>
+<script src="pit.js"></script>
+</body>
+</html>

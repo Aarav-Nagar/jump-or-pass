@@ -1,0 +1,931 @@
+[
+ {
+  "title": "2024 European Athletics Championships – Men's high jump",
+  "event": "HJ",
+  "sex": "M",
+  "athlete": "Gianmarco Tamberi",
+  "heights": [
+   2.17,
+   2.22,
+   2.26,
+   2.29,
+   2.31,
+   2.33,
+   2.34,
+   2.37,
+   2.39,
+   2.41
+  ],
+  "atIndex": 5,
+  "card_at_decision": [
+   "-",
+   "o",
+   "xo",
+   "xxo",
+   "o",
+   "xx",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "card_final": [
+   "-",
+   "o",
+   "xo",
+   "xxo",
+   "o",
+   "xx-",
+   "o",
+   "o",
+   "r",
+   ""
+  ],
+  "placeholder_jump": 0.031,
+  "placeholder_pass": 0.069,
+  "field": [
+   {
+    "name": "Gianmarco Tamberi",
+    "cells": [
+     "-",
+     "o",
+     "xo",
+     "xxo",
+     "o",
+     "xx-",
+     "o",
+     "o",
+     "r",
+     ""
+    ],
+    "best": 2.37
+   },
+   {
+    "name": "Vladyslav Lavskyy",
+    "cells": [
+     "o",
+     "xxo",
+     "o",
+     "o",
+     "x-",
+     "xx",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "best": 2.29
+   },
+   {
+    "name": "Oleh Doroshchuk",
+    "cells": [
+     "o",
+     "xxo",
+     "o",
+     "xxx",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "best": 2.26
+   },
+   {
+    "name": "Thomas Carmoy",
+    "cells": [
+     "o",
+     "xo",
+     "xo",
+     "xxx",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "best": 2.26
+   },
+   {
+    "name": "Jan Štefela",
+    "cells": [
+     "o",
+     "o",
+     "xxo",
+     "xxx",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "best": 2.26
+   },
+   {
+    "name": "Stefano Sottile",
+    "cells": [
+     "o",
+     "o",
+     "xxx",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "best": 2.22
+   },
+   {
+    "name": "Norbert Kobielski",
+    "cells": [
+     "o",
+     "o",
+     "xxx",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "best": 2.22
+   },
+   {
+    "name": "Manuel Lando",
+    "cells": [
+     "o",
+     "o",
+     "xxx",
+     "",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "best": 2.22
+   }
+  ]
+ },
+ {
+  "title": "Athletics at the 2020 Summer Olympics – Men's high jump",
+  "event": "HJ",
+  "sex": "M",
+  "athlete": "Maksim Nedasekau",
+  "heights": [
+   2.19,
+   2.24,
+   2.27,
+   2.3,
+   2.33,
+   2.35,
+   2.37,
+   2.39
+  ],
+  "atIndex": 5,
+  "card_at_decision": [
+   "xo",
+   "o",
+   "o",
+   "o",
+   "o",
+   "x",
+   "",
+   ""
+  ],
+  "card_final": [
+   "xo",
+   "o",
+   "o",
+   "o",
+   "o",
+   "x-",
+   "o",
+   "xxx"
+  ],
+  "placeholder_jump": 0.122,
+  "placeholder_pass": 0.216,
+  "field": [
+   {
+    "name": "Mutaz Essa Barshim",
+    "cells": [
+     "-",
+     "o",
+     "o",
+     "o",
+     "o",
+     "o",
+     "o",
+     "xxx"
+    ],
+    "best": 2.37
+   },
+   {
+    "name": "Gianmarco Tamberi",
+    "cells": [
+     "o",
+     "o",
+     "o",
+     "o",
+     "o",
+     "o",
+     "o",
+     "xxx"
+    ],
+    "best": 2.37
+   },
+   {
+    "name": "Maksim Nedasekau",
+    "cells": [
+     "xo",
+     "o",
+     "o",
+     "o",
+     "o",
+     "x-",
+     "o",
+     "xxx"
+    ],
+    "best": 2.37
+   },
+   {
+    "name": "Woo Sang-hyeok",
+    "cells": [
+     "o",
+     "o",
+     "o",
+     "o",
+     "xo",
+     "o",
+     "x-",
+     "xx"
+    ],
+    "best": 2.35
+   },
+   {
+    "name": "Brandon Starc",
+    "cells": [
+     "o",
+     "o",
+     "o",
+     "o",
+     "xxo",
+     "o",
+     "x-",
+     "xx"
+    ],
+    "best": 2.35
+   },
+   {
+    "name": "Mikhail Akimenko",
+    "cells": [
+     "o",
+     "o",
+     "o",
+     "xo",
+     "xo",
+     "xx-",
+     "x",
+     ""
+    ],
+    "best": 2.33
+   },
+   {
+    "name": "JuVaughn Harrison",
+    "cells": [
+     "o",
+     "o",
+     "xxo",
+     "xo",
+     "xo",
+     "-",
+     "x-",
+     "xx"
+    ],
+    "best": 2.33
+   },
+   {
+    "name": "Django Lovett",
+    "cells": [
+     "o",
+     "o",
+     "o",
+     "o",
+     "xxx",
+     "",
+     "",
+     ""
+    ],
+    "best": 2.3
+   }
+  ]
+ },
+ {
+  "title": "2022 European Athletics Championships – Women's pole vault",
+  "event": "PV",
+  "sex": "W",
+  "athlete": "Wilma Murto",
+  "heights": [
+   4.25,
+   4.4,
+   4.55,
+   4.65,
+   4.7,
+   4.75,
+   4.8,
+   4.85,
+   4.9
+  ],
+  "atIndex": 4,
+  "card_at_decision": [
+   "-",
+   "o",
+   "xo",
+   "xo",
+   "x",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "card_final": [
+   "-",
+   "o",
+   "xo",
+   "xo",
+   "x-",
+   "o",
+   "o",
+   "xo",
+   "r"
+  ],
+  "placeholder_jump": 0.136,
+  "placeholder_pass": 0.227,
+  "field": [
+   {
+    "name": "Wilma Murto",
+    "cells": [
+     "-",
+     "o",
+     "xo",
+     "xo",
+     "x-",
+     "o",
+     "o",
+     "xo",
+     "r"
+    ],
+    "best": 4.85
+   },
+   {
+    "name": "Katerina Stefanidi",
+    "cells": [
+     "-",
+     "o",
+     "o",
+     "o",
+     "o",
+     "o",
+     "x-",
+     "xx",
+     ""
+    ],
+    "best": 4.75
+   },
+   {
+    "name": "Tina Šutej",
+    "cells": [
+     "-",
+     "o",
+     "o",
+     "o",
+     "xo",
+     "o",
+     "xxx",
+     "",
+     ""
+    ],
+    "best": 4.75
+   },
+   {
+    "name": "Caroline Bonde Holm",
+    "cells": [
+     "o",
+     "xxo",
+     "o",
+     "xxx",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "best": 4.55
+   },
+   {
+    "name": "Angelica Moser",
+    "cells": [
+     "-",
+     "xxo",
+     "o",
+     "xxx",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "best": 4.55
+   },
+   {
+    "name": "Marie-Julie Bonnin",
+    "cells": [
+     "-",
+     "xo",
+     "xo",
+     "xxx",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "best": 4.55
+   },
+   {
+    "name": "Roberta Bruni",
+    "cells": [
+     "o",
+     "o",
+     "xxo",
+     "xxx",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "best": 4.55
+   },
+   {
+    "name": "Molly Caudery",
+    "cells": [
+     "o",
+     "o",
+     "xxo",
+     "xx-",
+     "x",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "best": 4.55
+   }
+  ]
+ },
+ {
+  "title": "2009 World Championships in Athletics – Men's pole vault",
+  "event": "PV",
+  "sex": "M",
+  "athlete": "Steven Hooker",
+  "heights": [
+   5.5,
+   5.65,
+   5.75,
+   5.8,
+   5.85,
+   5.9,
+   5.95
+  ],
+  "atIndex": 4,
+  "card_at_decision": [
+   "-",
+   "-",
+   "-",
+   "-",
+   "x",
+   "",
+   ""
+  ],
+  "card_final": [
+   "-",
+   "-",
+   "-",
+   "-",
+   "x-",
+   "o",
+   "-"
+  ],
+  "placeholder_jump": 0.64,
+  "placeholder_pass": 0.709,
+  "field": [
+   {
+    "name": "Steven Hooker",
+    "cells": [
+     "-",
+     "-",
+     "-",
+     "-",
+     "x-",
+     "o",
+     "-"
+    ],
+    "best": 5.9
+   },
+   {
+    "name": "Romain Mesnil",
+    "cells": [
+     "o",
+     "o",
+     "x-",
+     "o",
+     "o",
+     "x-",
+     "xx"
+    ],
+    "best": 5.85
+   },
+   {
+    "name": "Renaud Lavillenie",
+    "cells": [
+     "o",
+     "o",
+     "xxo",
+     "o",
+     "x-",
+     "x-",
+     "x"
+    ],
+    "best": 5.8
+   },
+   {
+    "name": "Maksym Mazuryk",
+    "cells": [
+     "o",
+     "xo",
+     "o",
+     "x-",
+     "xx",
+     "",
+     ""
+    ],
+    "best": 5.75
+   },
+   {
+    "name": "Aleksandr Gripich",
+    "cells": [
+     "o",
+     "xxo",
+     "o",
+     "xxx",
+     "",
+     "",
+     ""
+    ],
+    "best": 5.75
+   },
+   {
+    "name": "Damiel Dossévi",
+    "cells": [
+     "o",
+     "o",
+     "xo",
+     "xxx",
+     "",
+     "",
+     ""
+    ],
+    "best": 5.75
+   },
+   {
+    "name": "Alexander Straub",
+    "cells": [
+     "xo",
+     "xo",
+     "xxx",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "best": 5.65
+   },
+   {
+    "name": "Giuseppe Gibilisco",
+    "cells": [
+     "xo",
+     "xo",
+     "xx-",
+     "x",
+     "",
+     "",
+     ""
+    ],
+    "best": 5.65
+   }
+  ]
+ },
+ {
+  "title": "Athletics at the 2020 Summer Olympics – Men's high jump",
+  "event": "HJ",
+  "sex": "M",
+  "athlete": "Woo Sang-hyeok",
+  "heights": [
+   2.19,
+   2.24,
+   2.27,
+   2.3,
+   2.33,
+   2.35,
+   2.37,
+   2.39
+  ],
+  "atIndex": 6,
+  "card_at_decision": [
+   "o",
+   "o",
+   "o",
+   "o",
+   "xo",
+   "o",
+   "x",
+   ""
+  ],
+  "card_final": [
+   "o",
+   "o",
+   "o",
+   "o",
+   "xo",
+   "o",
+   "x-",
+   "xx"
+  ],
+  "placeholder_jump": 0.113,
+  "placeholder_pass": 0.205,
+  "field": [
+   {
+    "name": "Mutaz Essa Barshim",
+    "cells": [
+     "-",
+     "o",
+     "o",
+     "o",
+     "o",
+     "o",
+     "o",
+     "xxx"
+    ],
+    "best": 2.37
+   },
+   {
+    "name": "Gianmarco Tamberi",
+    "cells": [
+     "o",
+     "o",
+     "o",
+     "o",
+     "o",
+     "o",
+     "o",
+     "xxx"
+    ],
+    "best": 2.37
+   },
+   {
+    "name": "Maksim Nedasekau",
+    "cells": [
+     "xo",
+     "o",
+     "o",
+     "o",
+     "o",
+     "x-",
+     "o",
+     "xxx"
+    ],
+    "best": 2.37
+   },
+   {
+    "name": "Woo Sang-hyeok",
+    "cells": [
+     "o",
+     "o",
+     "o",
+     "o",
+     "xo",
+     "o",
+     "x-",
+     "xx"
+    ],
+    "best": 2.35
+   },
+   {
+    "name": "Brandon Starc",
+    "cells": [
+     "o",
+     "o",
+     "o",
+     "o",
+     "xxo",
+     "o",
+     "x-",
+     "xx"
+    ],
+    "best": 2.35
+   },
+   {
+    "name": "Mikhail Akimenko",
+    "cells": [
+     "o",
+     "o",
+     "o",
+     "xo",
+     "xo",
+     "xx-",
+     "x",
+     ""
+    ],
+    "best": 2.33
+   },
+   {
+    "name": "JuVaughn Harrison",
+    "cells": [
+     "o",
+     "o",
+     "xxo",
+     "xo",
+     "xo",
+     "-",
+     "x-",
+     "xx"
+    ],
+    "best": 2.33
+   },
+   {
+    "name": "Django Lovett",
+    "cells": [
+     "o",
+     "o",
+     "o",
+     "o",
+     "xxx",
+     "",
+     "",
+     ""
+    ],
+    "best": 2.3
+   }
+  ]
+ },
+ {
+  "title": "2024 World Athletics Indoor Championships – Men's high jump",
+  "event": "HJ",
+  "sex": "M",
+  "athlete": "Hamish Kerr",
+  "heights": [
+   2.15,
+   2.2,
+   2.24,
+   2.28,
+   2.31,
+   2.34,
+   2.36
+  ],
+  "atIndex": 5,
+  "card_at_decision": [
+   "o",
+   "o",
+   "o",
+   "o",
+   "o",
+   "x",
+   ""
+  ],
+  "card_final": [
+   "o",
+   "o",
+   "o",
+   "o",
+   "o",
+   "x-",
+   "xo"
+  ],
+  "placeholder_jump": 0.157,
+  "placeholder_pass": 0.26,
+  "field": [
+   {
+    "name": "Hamish Kerr",
+    "cells": [
+     "o",
+     "o",
+     "o",
+     "o",
+     "o",
+     "x-",
+     "xo"
+    ],
+    "best": 2.36
+   },
+   {
+    "name": "Shelby McEwen",
+    "cells": [
+     "o",
+     "-",
+     "o",
+     "xo",
+     "xx-",
+     "x",
+     ""
+    ],
+    "best": 2.28
+   },
+   {
+    "name": "Woo Sang-hyeok",
+    "cells": [
+     "-",
+     "o",
+     "xxo",
+     "xo",
+     "xxx",
+     "",
+     ""
+    ],
+    "best": 2.28
+   },
+   {
+    "name": "Oleh Doroshchuk",
+    "cells": [
+     "o",
+     "o",
+     "o",
+     "xxx",
+     "",
+     "",
+     ""
+    ],
+    "best": 2.24
+   },
+   {
+    "name": "Jan Štefela",
+    "cells": [
+     "xo",
+     "xo",
+     "o",
+     "xxx",
+     "",
+     "",
+     ""
+    ],
+    "best": 2.24
+   },
+   {
+    "name": "Vernon Turner",
+    "cells": [
+     "o",
+     "o",
+     "xo",
+     "xxx",
+     "",
+     "",
+     ""
+    ],
+    "best": 2.24
+   },
+   {
+    "name": "Norbert Kobielski",
+    "cells": [
+     "xxo",
+     "o",
+     "xxo",
+     "xxx",
+     "",
+     "",
+     ""
+    ],
+    "best": 2.24
+   },
+   {
+    "name": "Edgar Rivera",
+    "cells": [
+     "o",
+     "o",
+     "xxx",
+     "",
+     "",
+     "",
+     ""
+    ],
+    "best": 2.2
+   }
+  ]
+ }
+]

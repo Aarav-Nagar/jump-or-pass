@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jump or Pass</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="story">
+    <h1 id="head" tabindex="-1"></h1>
+    <p id="lead"></p>
+    <div id="chance" hidden></div>
+    <table id="card"><caption id="cap"></caption><thead><tr id="hs"></tr></thead><tbody><tr id="ms"></tr></tbody></table>
+  </section>
+
+  <section class="object" aria-label="Infield board">
+    <div class="stage">
+      <div class="head">
+        <div class="visor"><span id="event"></span><span class="lip" id="count"></span></div>
+        <div class="face"><canvas id="matrix" aria-hidden="true"></canvas></div>
+      </div>
+    </div>
+    <p id="boardtext" class="sr"></p>
+    <div class="neck"></div>
+    <div class="deck"><span>Jump or Pass</span></div>
+    <div class="body">
+      <div class="keys">
+        <button id="jump" type="button"><span></span></button>
+        <button id="pass" type="button"><span></span></button>
+        <button id="next" type="button" disabled><span>Next</span></button>
+      </div>
+    </div>
+    <div class="wheels" aria-hidden="true"><i></i><i></i></div>
+  </section>
+
+  <p class="why" id="why" hidden></p>
+</main>
+<p id="live" class="sr" aria-live="polite"></p>
+<script src="data.js"></script>
+<script src="board.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
