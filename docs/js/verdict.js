@@ -7,12 +7,12 @@ export const fmt = (h) => h.toFixed(2);
 /**
  * The rule. a and b are what decide() returned with each parameter set.
  * Counts are the average of the two, as whole numbers in 100 (or whole centimetres for a best mark).
- * It takes a side only if both sets do, and the averages are at least 3 in 100 (or 1 cm) apart.
+ * It takes a side only if both sets do, and the averages are at least 4 in 100 (or 1 cm) apart.
  */
 export function judge(a, b, type = 'reach') {
   const mean = (k) => (a[k] + b[k]) * 50, jump = Math.round(mean('jump')), pass = Math.round(mean('pass'));
   const sa = Math.sign(a.pass - a.jump), sb = Math.sign(b.pass - b.jump), agree = sa === sb && sa !== 0;
-  const wide = type === 'mark' ? Math.abs(mean('jump') - mean('pass')) >= 1 : Math.abs(jump - pass) >= 3;
+  const wide = type === 'mark' ? Math.abs(mean('jump') - mean('pass')) >= 1 : Math.abs(jump - pass) >= 4;
   return { type, jump, pass, agree, wide, side: agree && wide ? (sa > 0 ? 'pass' : 'jump') : 'close' };
 }
 

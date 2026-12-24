@@ -24,16 +24,26 @@ The model was fitted on meets up to 2017 and tested on 2018 to 2026. It beat a s
 | Men's pole vault | 3,272 | 0.624 | 0.629 | 0.640 |
 | Women's pole vault | 3,492 | 0.588 | 0.589 | 0.603 |
 
-`tools/adjust.py` then corrects a small bias: the first version ran 2 to 4 in 100 too high for athletes who jumped again. The correction was set on meets up to 2017 and also lowered the error on 2018 to 2026.
+`tools/adjust.py` then corrects the numbers to match how often finalists really went on to clear a higher bar. It uses finals only, because athletes in qualifying stop once they are through. Set on finals up to 2017 and tested on 2018 to 2026, in 100:
+
+| | Moments | Real | Ours |
+|---|---|---|---|
+| High jump, jumped again | 1,479 | 20 | 22 |
+| High jump, passed | 54 | 9 | 13 |
+| Pole vault, jumped again | 1,378 | 21 | 18 |
+| Pole vault, passed | 110 | 18 | 14 |
+
+The site itself uses a version fitted on every year, after this test.
 
 `test/parity.json` checks that the browser gives the same chances as the Python fit.
 
-There are two versions of the model, one with tiredness and one without. **If they disagree, or the counts are less than 3 in 100 apart, the site says it is too close to call.**
+There are two versions of the model, one with tiredness and one without. **If they disagree, or the counts are less than 4 in 100 apart, the site says it is too close to call.**
 
 ## What it cannot tell you
 
 - It has only seen championship rounds. It has not been tested on school meets.
-- Only 643 of the 21,047 moments are passes, so the pass numbers are less certain. On average they are within 2 in 100 of the real results.
+- Only 536 of the 10,694 moments in finals are passes, so the pass numbers are the least certain. In the test above they were off by 3 to 5 in 100.
+- The findings judge each moment from the finished results sheet. Athletes may not have known all of it yet.
 - It does not know about weather, injuries, run-up problems or a rival's nerves.
 - Athletes choose when to pass, so those who passed may differ from those who stayed. The drop after a carried miss is a pattern in the results, not proof that passing causes it.
 - A good choice can still end badly. The site never calls a choice right because of how it turned out.
@@ -42,7 +52,7 @@ There are two versions of the model, one with tiredness and one without. **If th
 
 ```sh
 python -m http.server 8000 --directory docs
-node --test test/*.mjs
+node --test test/*.test.mjs
 node test/shots.mjs       # opens every screen; needs Playwright (set PW to a package.json that has it)
 sh tools/all.sh   # rebuilds every number; needs data/raw/pages.json from tools/fetch.py
 ```
