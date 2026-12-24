@@ -14,10 +14,10 @@ def rows(ev, sex, keep):
         if r['ev'] != ev or r['sex'] != sex or not keep(r['year']): continue
         for x in r['rows']:
             if len(x['att']) < 1: continue
-            h0 = r['heights'][x['att'][0][0]]; a = []; miss = 0; last = None
+            h0 = r['heights'][x['att'][0][0]]; a = []; miss = 0; run = set()          # run: heights of the misses in a row so far
             for j, (i, k, ok) in enumerate(x['att']):
-                carried = 1 if (last is not None and i != last[0] and not last[1]) else 0
-                a.append((r['heights'][i] - h0, k + (0 if not carried else 0), miss, j, carried, ok)); miss = 0 if ok else miss + 1; last = (i, ok)
+                carried = 1 if run - {i} else 0         # any miss brought here from a lower bar
+                a.append((r['heights'][i] - h0, k, miss, j, carried, ok)); miss = 0 if ok else miss + 1; run = set() if ok else run | {i}
             out.append((np.array(a, float), r, x))
     return out
 
@@ -54,7 +54,9 @@ def one(job):
     ev, sex, tiring = job; global STEP; STEP = .04 if ev == 'HJ' else .12
     tr = rows(ev, sex, lambda y: y <= 2017); te = rows(ev, sex, lambda y: y > 2017); X, M = pack(tr); Z, N = pack(te)
     s0 = .08 if ev == 'HJ' else .2; B = [(None, None)] * 6 + [(None, None) if tiring else (0, 0)] + [(None, None)] * 2
-    t = minimize(nll, [s0, np.log(s0 * .7), np.log(1.5 / s0), -.2, -.3, 0, 0, 0, 0], args=(X, M), method='L-BFGS-B', bounds=B).x
+    old = json.loads((ROOT / 'data/model.json').read_text()).get(ev + sex + ('' if tiring else '_flat')) if (ROOT / 'data/model.json').exists() else None
+    x0 = list(old['params'].values()) if old else [s0, np.log(s0 * .7), np.log(1.5 / s0), -.2, -.3, 0, 0, 0, 0]
+    t = minimize(nll, x0, args=(X, M), method='L-BFGS-B', bounds=B).x
     p = predict(t, Z, N)[N]; y = Z[:, :, 5][N]; T = base_table(X, M)
     b = T[Z[:, :, 2].astype(int), np.clip(np.round(Z[:, :, 0] / STEP), 0, 8).astype(int)][N]
     L = lambda q: float(-(y * np.log(q) + (1 - y) * np.log(1 - q)).mean())

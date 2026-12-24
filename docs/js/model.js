@@ -18,15 +18,15 @@ const sig = (z) => 1 / (1 + Math.exp(-z));
 
 /** Turns a card into attempts in order. */
 export function attempts(card) {
-  const out = []; let miss = 0, last = null;
+  const out = []; let miss = 0, last = null, from = null; // from: lowest bar in the current run of misses
   card.forEach((v, i) => {
     const n = (v.match(/x/g) || []).length;
     for (let k = 0; k < n + (v.endsWith('o') ? 1 : 0); k++) {
-      const ok = k === n; out.push({ i, miss, carried: last && last.i !== i && !last.ok ? 1 : 0, n: out.length, ok });
-      miss = ok ? 0 : miss + 1; last = { i, ok };
+      const ok = k === n; out.push({ i, miss, carried: from !== null && from !== i ? 1 : 0, n: out.length, ok });
+      miss = ok ? 0 : miss + 1; from = ok ? null : from ?? i; last = { i, ok };
     }
   });
-  return { list: out, miss, last, out: miss >= 3 };
+  return { list: out, miss, last, from, out: miss >= 3 };
 }
 
 export function make(p, opts = {}) {
@@ -52,11 +52,11 @@ export function make(p, opts = {}) {
     const best = card.reduce((m, v, i) => (v.endsWith('o') ? heights[i] : m), 0);
     const stop = (top) => (goal.type === 'reach' ? 0 : top);
     const memo = new Map();
-    const carriedNow = b.last && b.last.i !== at && !b.last.ok ? 1 : 0;
+    const carriedNow = b.from !== null && b.from !== at ? 1 : 0;
     function jump(i, miss, n, carried, w, top, path) {
       const c = G.x.map((_, g) => chance(g, heights[i] - h0, miss, n, carried)), p1 = mix(w, (g) => c[g]);
       const win = goal.type === 'reach' && i >= goal.i ? 1 : value(i + 1, 0, n + 1, 0, norm(w.map((v, g) => v * c[g])), heights[i], path + 'o');
-      const lose = miss >= 2 ? stop(top) : value(i, miss + 1, n + 1, 0, norm(w.map((v, g) => v * (1 - c[g]))), top, path + 'x');
+      const lose = miss >= 2 ? stop(top) : value(i, miss + 1, n + 1, carried, norm(w.map((v, g) => v * (1 - c[g]))), top, path + 'x');
       return { v: p1 * win + (1 - p1) * lose, p: p1 };
     }
     function value(i, miss, n, carried, w, top, path) {

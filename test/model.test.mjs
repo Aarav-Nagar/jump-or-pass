@@ -10,7 +10,7 @@ test('JS gives the same chance as the Python fit on every attempt', () => {
   assert.ok(n > 200);
 });
 const H = [2.17, 2.22, 2.26, 2.29, 2.31, 2.33, 2.34, 2.37], card = ['-', 'o', 'xo', 'xxo', 'o', 'xx', '', ''], m = make(M.HJM.params);
-test('attempts reads carried misses', () => { const a = attempts(['o', 'x-', 'xo']); assert.deepEqual(a.list.map((t) => [t.i, t.miss, t.carried]), [[0, 0, 0], [1, 0, 0], [2, 1, 1], [2, 2, 0]]); assert.equal(attempts(['xx-', 'x']).out, true); });
+test('attempts reads carried misses', () => { const a = attempts(['o', 'x-', 'xo']); assert.deepEqual(a.list.map((t) => [t.i, t.miss, t.carried]), [[0, 0, 0], [1, 0, 0], [2, 1, 1], [2, 2, 1]]); assert.equal(attempts(['xx-', 'x']).out, true); });
 test('chances stay between 0 and 1, and a higher target is never easier', () => { const a = m.decide(H, card, 5, { type: 'reach', i: 6 }), b = m.decide(H, card, 5, { type: 'reach', i: 7 }); for (const v of [a.jump, a.pass, b.jump, b.pass]) assert.ok(v > 0 && v < 1); assert.ok(b.jump <= a.jump && b.pass <= a.pass); });
 test('a hopeless jump at this bar is worth passing when the next bar is the target', () => { const d = m.decide(H, card, 5, { type: 'reach', i: 6 }); assert.ok(d.pass > d.jump); });
 test('for best mark, keeping your attempts here is at least as good', () => { const d = m.decide(H, card, 5, { type: 'mark' }); assert.ok(d.jump >= d.pass); });
