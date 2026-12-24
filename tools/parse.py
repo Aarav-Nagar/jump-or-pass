@@ -78,7 +78,9 @@ def main():
                 a = legal(cs, hs, b)
                 if a is None: why['breaks a rule'] += 1; continue
                 rows.append(dict(name=r[ath], cells=cs, att=a, best=b)); why['kept'] += 1
-            if len(rows) >= 3: rounds.append(dict(title=title, rev=p['rev'], ev=ev, sex=sex, year=year, round=rd, heights=hs, rows=rows))
+            if len(rows) >= 25: rd = 'Q'                                  # no final had this many; the page's heading was missed
+            if len(rows) >= 3 and not any(q['title'] == title and q['heights'] == hs and q['rows'] == rows for q in rounds):
+                rounds.append(dict(title=title, rev=p['rev'], ev=ev, sex=sex, year=year, round=rd, heights=hs, rows=rows))
     (ROOT / 'data/rounds.json').write_text(json.dumps(rounds, ensure_ascii=False), encoding='utf-8')
     n = sum(len(x['att']) for r in rounds for x in r['rows']); print(dict(why)); print(len(rounds), 'rounds', sum(len(r['rows']) for r in rounds), 'rows', n, 'attempts')
     for e in ('HJ', 'PV'):
