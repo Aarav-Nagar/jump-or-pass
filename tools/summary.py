@@ -10,4 +10,3 @@ f=d[d.f]; u=f[(f.here>=f.now)&(f.next<f.now)]
 print('finals',len(f),'passes',f.passed.sum(),'| bar here cannot help, next can:',len(u),'passed',u.passed.mean()); print(pd.crosstab([u.m],u.say)); 
 p=f[f.passed]; print('passes where this bar could not help',((p.here>=p.now)).mean(),len(p)); print('missed chance: jumped while pass better',((u.say=='pass')&~u.passed).sum(),'of',(u.say=='pass').sum(), 'gain',(u.ap-u.aj)[(u.say=='pass')].mean())
 d['cm']=(d.step*100).round().clip(upper=30); print(pd.crosstab([d.ev,d.m,pd.cut(d.cm,[0,1.5,2.5,3.5,5.5,10.5,30])],d.say).to_string())
-d.to_pickle('data/raw/spots.pkl')

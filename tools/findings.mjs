@@ -18,7 +18,7 @@ for (const r of R.filter((q) => q.ev + q.sex === KEY)) {
       const oth = r.rows.filter((y) => y !== x).map((y) => standing(H, y.cells, i)); const place = (c, u) => 1 + oth.filter((o) => cmp(o, standing(H, c, u)) < 0).length;
       const now = place(x.cells, i - 1), c2 = card.slice(); c2[i] += 'o'; const here = place(c2, i); const c3 = card.slice(); c3[i] += '-'; c3[i + 1] = 'o'; const next = place(c3, i + 1);
       const g = { type: 'reach', i: i + 1 }, a = A.decide(H, card, i, g), b = B.decide(H, card, i, g), ma = A.decide(H, card, i, { type: 'mark' }, 4), mb = B.decide(H, card, i, { type: 'mark' }, 4);
-      S.push({ ev: r.ev, sex: r.sex, f: r.round === 'F', y: r.year, t: r.title, n: x.name, h: H[i], step: H[i + 1] - H[i], m, passed, later: x.cells.slice(i + 1).some((c) => (c || '').endsWith('o')) ? 1 : 0, now, here, next, aj: a.jump, ap: a.pass, bj: b.jump, bp: b.pass, mk: Math.sign(ma.pass - ma.jump) + Math.sign(mb.pass - mb.jump), mark: ma.pass - ma.jump });
+      S.push({ ev: r.ev, sex: r.sex, f: r.round === 'F', y: r.year, t: r.title, n: x.name, h: H[i], step: H[i + 1] - H[i], m, passed, later: x.cells.slice(i + 1).some((c) => (c || '').endsWith('o')) ? 1 : 0, now, here, next, aj: a.jump, ap: a.pass, bj: b.jump, bp: b.pass, mk: Math.sign(ma.pass - ma.jump) + Math.sign(mb.pass - mb.jump), top: H.reduce((q, h, z) => (z < i && (x.cells[z] || '').endsWith('o') ? h : q), 0), maj: ma.jump, map: ma.pass, mbj: mb.jump, mbp: mb.pass });
     }
   }
 }

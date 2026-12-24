@@ -1,7 +1,7 @@
 """Turns the checked moments into the three findings on the site. Writes data/findings.json."""
 import json, pathlib, pandas as pd
 ROOT = pathlib.Path(__file__).parent.parent; d = pd.read_pickle(ROOT / 'data/raw/spots.pkl'); R = json.loads((ROOT / 'data/rounds.json').read_text(encoding='utf-8'))
-d['J'], d['P'] = (d.aj + d.bj) * 50, (d.ap + d.bp) * 50; gap = (d.P.round() - d.J.round()).abs() >= 2
+d['J'], d['P'] = (d.aj + d.bj) * 50, (d.ap + d.bp) * 50; gap = (d.P.round() - d.J.round()).abs() >= 3
 d['v'] = d.say.where(gap & (d.say != 'split'), 'close')                       # the same rule the site uses
 pc = lambda s: round(100 * float(s.mean()), 1); n = len(d); cm = (d.step * 100).round()
 f = d[d.f]; u = f[(f.here >= f.now) & (f.next < f.now)]
@@ -13,10 +13,10 @@ real = [dict(ev=e, tries_left=3 - m, carried=c, n=len(g), real=pc(g.later), mode
 o = dict(facts=dict(rounds=len(R), cards=sum(len(r['rows']) for r in R), attempts=sum(len(x['att']) for r in R for x in r['rows']), moments=n, passes=int(d.passed.sum()), mark_pass_better=int((d.mk == 2).sum()), first=min(r['year'] for r in R), last=max(r['year'] for r in R), check=real, useless=len(u), useless_passed=pc(u.passed), pass_better=int((u.v == 'pass').sum()), pass_better_jumped=int(((u.v == 'pass') & ~u.passed).sum())), hj_steps=hj, pv_steps=bars2, bars3=bars3)
 F = o['facts']; F['next_pass_better'] = pc(d.v == 'pass')
 o['findings'] = [
-    dict(title='If you want your best height, jump.', text=f"We checked {n:,} moments after a miss with a higher bar still to come. For the best height on average, passing never came out ahead. It only helped when the next bar was the one that mattered.",
+    dict(title='For your best height, jump.', text=f"We checked {n:,} moments after a miss with a higher bar still to come. In our estimates, passing never gave the higher best on average. It only helped when the next bar was the one that mattered.",
          unit='of moments where passing was the better choice', bars=[dict(label='Best height', value=pc(d.mk == 2), n=n), dict(label='Clear the next bar', value=F['next_pass_better'], n=n)]),
-    dict(title='Passing works for small steps.', text='In the pole vault, a pass is often worth it when the bar goes up 5 cm. When it goes up 15 cm or more, it almost never is.',
+    dict(title='Passing works best for small steps.', kind='bars', text='In the pole vault, passing gave the better chance at the next bar about half the time when the bar went up 5 cm. When it went up 15 cm or more, that was rare.',
          unit='of vault moments where passing gave the better chance at the next bar', bars=bars2),
-    dict(title='Most finalists jump when passing was the better chance.', text=f"In {F['useless']:,} moments in finals, clearing this bar would not have moved the athlete up, but clearing the next one would. In {F['pass_better']} of them, passing gave the better chance at the next bar. {F['pass_better_jumped']} jumped anyway.",
+    dict(title='Most finalists jumped even when our numbers favoured passing.', text=f"In {F['useless']:,} moments in finals, clearing this bar would not have moved the athlete up, but clearing the next one would. In {F['pass_better']} of them, our numbers favoured passing. {F['pass_better_jumped']} jumped anyway.",
          unit='of athletes who passed', bars=bars3)]
 (ROOT / 'data/findings.json').write_text(json.dumps(o, indent=1, default=int)); print(json.dumps(o, indent=1, default=int))

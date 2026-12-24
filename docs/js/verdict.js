@@ -7,20 +7,25 @@ export const fmt = (h) => h.toFixed(2);
 /**
  * The rule. a and b are what decide() returned with each parameter set.
  * Counts are the average of the two, as whole numbers in 100 (or whole centimetres for a best mark).
- * It takes a side only if both sets do, and the averages are at least 2 in 100 (or 1 cm) apart.
+ * It takes a side only if both sets do, and the averages are at least 3 in 100 (or 1 cm) apart.
  */
 export function judge(a, b, type = 'reach') {
   const mean = (k) => (a[k] + b[k]) * 50, jump = Math.round(mean('jump')), pass = Math.round(mean('pass'));
   const sa = Math.sign(a.pass - a.jump), sb = Math.sign(b.pass - b.jump), agree = sa === sb && sa !== 0;
-  const wide = type === 'mark' ? Math.abs(mean('jump') - mean('pass')) >= 1 : Math.abs(jump - pass) >= 2;
+  const wide = type === 'mark' ? Math.abs(mean('jump') - mean('pass')) >= 1 : Math.abs(jump - pass) >= 3;
   return { type, jump, pass, agree, wide, side: agree && wide ? (sa > 0 ? 'pass' : 'jump') : 'close' };
 }
 
+// The last step: nudge each chance so it matches how often athletes really went on to clear a higher bar (tools/adjust.py).
+const nudge = (p, [a, b]) => { const q = Math.min(1 - 1e-4, Math.max(1e-4, p)); return 1 / (1 + Math.exp(-(a + b * Math.log(q / (1 - q))))); };
 const FAR = 5; // bars looked at beyond this one when the goal is the best mark
 /** goal: {type:'reach', i} or {type:'mark'}. With no height cleared yet, 'mark' becomes the chance of getting any height. */
 export function verdict(params, key, heights, cells, at, goal) {
   const first = goal.type === 'mark' && !cells.some((c) => c.endsWith('o')), g = first ? { type: 'reach', i: at } : goal;
-  const run = (k) => make(params[k]).decide(heights, cells, at, g, FAR);
+  const run = (k) => {
+    const d = make(params[k]).decide(heights, cells, at, g, FAR), c = params.cal?.[k.slice(0, 2) + k.slice(3)];
+    return c && g.type === 'reach' && g.i > at ? { ...d, jump: nudge(d.jump, c.jump), pass: nudge(d.pass, c.pass) } : d;
+  };
   return { ...judge(run(key), run(key + '_flat'), g.type), first, at, goal: g, left: 3 - attempts(cells).miss };
 }
 

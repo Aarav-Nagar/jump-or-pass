@@ -6,4 +6,4 @@ python -X utf8 tools/parse.py; python -X utf8 tools/fit.py; python -X utf8 tools
 node --test test/model.test.mjs
 for k in HJM HJW PVM PVW; do node tools/findings.mjs $k & done; wait
 python -X utf8 tools/summary.py
-python -X utf8 tools/findings.py; node tools/build_site.mjs
+python -X utf8 tools/adjust.py; python -X utf8 tools/findings.py; node tools/build_site.mjs

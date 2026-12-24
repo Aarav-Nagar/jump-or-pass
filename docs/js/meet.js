@@ -64,7 +64,7 @@ const START = {
   PVW: [['2.60', '2.75', '2.90', '3.05', '3.20', '3.35', '3.50'], ['8-6', '9-0', '9-6', '10-0', '10-6', '11-0', '11-6']], PVM: [['3.70', '3.85', '4.00', '4.15', '4.30', '4.45', '4.60'], ['12-0', '12-6', '13-0', '13-6', '14-0', '14-6', '15-0']],
 };
 export function example(ev = 'HJ', sex = 'W', feet = false) {
-  const bars = START[ev + sex][+feet].map((t) => parseHeight(t, ev)); return { ev, sex, feet, bars, cells: ['o', 'o', 'o', 'x', '', '', ''], goal: 'next', sample: true };
+  const bars = START[ev + sex][+feet].map((t) => parseHeight(t, ev)); return { ev, sex, feet, bars, cells: ['-', 'o', 'o', 'xx', '', '', ''], goal: 'next', sample: true };
 }
 /** The card as the part of the address after #meet/, and back. A damaged address gives null. */
 export const encode = (s) => [s.ev, s.sex, s.goal === 'next' || s.goal === 'best' ? s.goal : encodeURIComponent(s.goal), s.bars.map((b, i) => encodeURIComponent(b.text) + '=' + s.cells[i]).join(',')].join('/');

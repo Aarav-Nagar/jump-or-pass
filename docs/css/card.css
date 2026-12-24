@@ -173,6 +173,10 @@ legend{padding:0;margin-bottom:3px;color:var(--soft)}
 #findings-screen>h1{padding:18px 0 14px 10px}
 .finding{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px;border-top:1px solid var(--ink);padding:18px 10px 24px}
 .finding h2,.how h2{font-size:var(--l);line-height:1.15;margin-bottom:8px}
+.bars.lengths{grid-template-columns:1fr;gap:14px}
+.lengths .fig p{gap:0 14px;display:grid;grid-template-columns:9em 6.5em 1fr;align-items:baseline;margin-bottom:5px}
+.lengths i{display:block;height:14px;background:linear-gradient(var(--pen),var(--pen)) 0/calc(var(--v)*1%) 100% no-repeat,var(--band)}
+.ask .stake{font-size:var(--s);margin-top:6px}
 .finding .key{margin-top:12px}
 .key .mk{--mk:15px;vertical-align:-2px;color:var(--pen)}
 .bars{display:grid;grid-template-columns:repeat(var(--b),minmax(0,1fr));gap:26px;align-items:start}

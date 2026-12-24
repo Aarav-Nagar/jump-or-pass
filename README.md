@@ -15,14 +15,25 @@ High jumpers and pole vaulters get about a minute to decide. Jump or Pass gives 
 3. `tools/fit.py` estimates each athlete's level from their card so far, then the chance of clearing the next bar. It allows for tries already missed, tiredness and the drop seen after a carried miss.
 4. `docs/js/model.js` works through every way the remaining tries could be used, in the browser.
 
-The model was fitted on meets up to 2017 and tested on 2018 to 2026. It beat a simple table of averages in all four events. `test/parity.json` checks that the browser gives the same chances as the Python fit.
+The model was fitted on meets up to 2017 and tested on 2018 to 2026. It beat a simple table of averages in all four events. Lower error (log loss) is better:
 
-There are two versions of the model, one with tiredness and one without. **If they disagree, or the counts are less than 2 in 100 apart, the site says it is too close to call.**
+| Event | Attempts tested | With tiredness | Without | Averages |
+|---|---|---|---|---|
+| Men's high jump | 3,915 | 0.604 | 0.603 | 0.623 |
+| Women's high jump | 4,147 | 0.569 | 0.569 | 0.598 |
+| Men's pole vault | 3,272 | 0.624 | 0.629 | 0.640 |
+| Women's pole vault | 3,492 | 0.588 | 0.589 | 0.603 |
+
+`tools/adjust.py` then corrects a small bias: the first version ran 2 to 4 in 100 too high for athletes who jumped again. The correction was set on meets up to 2017 and also lowered the error on 2018 to 2026.
+
+`test/parity.json` checks that the browser gives the same chances as the Python fit.
+
+There are two versions of the model, one with tiredness and one without. **If they disagree, or the counts are less than 3 in 100 apart, the site says it is too close to call.**
 
 ## What it cannot tell you
 
 - It has only seen championship rounds. It has not been tested on school meets.
-- When athletes jumped again, it ran 2 to 4 in 100 too high on average (for example, 33 against a real 30 in the high jump after one miss). When they passed, it was within 3 in 100.
+- Only 643 of the 21,047 moments are passes, so the pass numbers are less certain. On average they are within 2 in 100 of the real results.
 - It does not know about weather, injuries, run-up problems or a rival's nerves.
 - Athletes choose when to pass, so those who passed may differ from those who stayed. The drop after a carried miss is a pattern in the results, not proof that passing causes it.
 - A good choice can still end badly. The site never calls a choice right because of how it turned out.
@@ -32,6 +43,7 @@ There are two versions of the model, one with tiredness and one without. **If th
 ```sh
 python -m http.server 8000 --directory docs
 node --test test/*.mjs
+node test/shots.mjs       # opens every screen; needs Playwright (set PW to a package.json that has it)
 sh tools/all.sh   # rebuilds every number; needs data/raw/pages.json from tools/fetch.py
 ```
 

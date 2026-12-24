@@ -33,6 +33,7 @@ export function play(root, { MOMENTS, PARAMS, announce, go, phone }) {
     const cell = (c, inner, cls = '') => `<div class="cell ${cls}" role="cell"><span class="sr">${say(c)}</span>${inner}</div>`;
     const row = (cls, name, b, inner) => `<div class="row ${cls}" role="row"><div class="who" role="rowheader">${name}</div><div class="best" role="cell">${b}</div><div class="cells" role="presentation">${inner}</div></div>`;
 
+    const shown = done || m.field.some((f) => f.cells.slice(0, at).some((c) => c.includes('r'))); // no r in the key until one is on the sheet
     let t = 0.5;
     const mineRow = cells((i) => {
       const was = m.before[i];
@@ -54,7 +55,7 @@ export function play(root, { MOMENTS, PARAMS, announce, go, phone }) {
       <div class="rivals" role="rowgroup">${rivals.map((r, q) => row('', r.name, best(r.cells, hs, done ? 99 : at), cells((i) => { const c = i < at || done ? r.cells[i] : ''; return cell(c, marks(c, q * 5 + i * 3 + (q >> 1))); }))).join('')}</div></div>`;
     function side() {
       const cm = (a, b) => Math.round(Math.abs(hs[a] - hs[b]) * 100), rows = hs.map((h, i) => ({ h, label: fmt(h), kind: i === at ? 'now' : i === at + 1 ? 'next' : '', note: i === at ? `missed ${times(here)}` : i === at + 1 ? `next, ${cm(at, at + 1)} cm higher` : i < at ? (m.before[i].endsWith('o') ? 'cleared' : m.before[i].includes('-') ? 'passed' : '') : '' }));
-      return `<div class="scale">${strip(rows, m.event === 'HJ' ? { m: 0.05, text: '5 cm' } : { m: 0.2, text: '20 cm' })}${small ? legend() : ''}</div>`;
+      return `<div class="scale">${strip(rows, m.event === 'HJ' ? { m: 0.05, text: '5 cm' } : { m: 0.2, text: '20 cm' })}${small ? legend(shown) : ''}</div>`;
     }
 
     const status = here === miss ? `You have missed ${now} ${times(here)}.` : `You have missed ${now} ${times(here)}, and brought ${miss - here === 1 ? 'a miss' : 'two misses'} with you.`;
@@ -68,8 +69,8 @@ export function play(root, { MOMENTS, PARAMS, announce, go, phone }) {
         ${counts(v, now, next, next, { choice, delay: 0 })}
         <div class="did"><div><h2>You ${verb[choice]}. ${same ? `So did ${m.short}.` : `${m.short} ${verb[m.did]}.`}</h2><p>${m.note}</p></div><div class="dock"><button class="solid" data-next>${goNext}</button></div></div>
         ${legend()}${sheet}
-        <p class="fine">${from ? `Bars below ${fmt(hs[from])} are left off. ` : ''}${m.source ? `Results: <a href="${m.source}">source page</a>.` : ''}</p>`
-      : `<div class="top"><div class="ask"><h1><span>You are ${m.athlete}.</span> <span>${status}</span> <span>${one ? 'One jump left' : 'Two jumps left'}.</span></h1><p>Take ${one ? 'it' : 'one'} at ${now}, or carry ${one ? 'it' : 'both'} to ${next}?</p>${small ? '' : legend()}</div>${small ? '' : side()}</div>
+        <p class="fine">${from ? `Bars below ${fmt(hs[from])} are left off. ` : ''}${m.left ? m.left + ' ' : ''}${m.source ? `Results: <a href="${m.source}">source page</a>.` : ''}</p>`
+      : `<div class="top"><div class="ask"><h1><span>You are ${m.athlete}.</span> <span>${status}</span> <span>${one ? 'One jump left' : 'Two jumps left'}.</span></h1><p>Take ${one ? 'it' : 'one'} at ${now}, or carry ${one ? 'it' : 'both'} to ${next}?</p><p class="stake">${m.stake} <span>Three misses in a row and you are out.</span></p>${small ? '' : legend(shown)}</div>${small ? '' : side()}</div>
         ${sheet}${small ? `<p class="fine">${from ? `Bars below ${fmt(hs[from])} are left off.` : ''}</p><div class="dock two">${btn.jump}${btn.pass}</div>` : ''}`);
     return text;
   }
