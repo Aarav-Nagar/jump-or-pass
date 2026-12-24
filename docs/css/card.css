@@ -188,7 +188,7 @@ legend{padding:0;margin-bottom:3px;color:var(--soft)}
 .how{border-top:2px solid var(--ink);padding:18px 10px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 40px}
 .how h2{grid-column:1/-1}
 .how p{margin-bottom:10px}
-.how table{border-collapse:collapse;width:100%;border-bottom:2px solid var(--ink)}
+.how table{align-self:start;border-collapse:collapse;width:100%;border-bottom:2px solid var(--ink)}
 .how caption{text-align:left;margin-bottom:8px}
 .how th,.how td{padding:5px 8px;text-align:right;border-top:1px solid var(--rule)}
 .how thead th{background:var(--band);font-weight:500;border:0}

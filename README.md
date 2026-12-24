@@ -30,7 +30,7 @@ The model was fitted on meets up to 2017 and tested on 2018 to 2026. It beat a s
 |---|---|---|---|
 | High jump, jumped again | 1,479 | 20 | 22 |
 | High jump, passed | 54 | 9 | 13 |
-| Pole vault, jumped again | 1,378 | 21 | 18 |
+| Pole vault, jumped again | 1,378 | 21 | 19 |
 | Pole vault, passed | 110 | 18 | 14 |
 
 The site itself uses a version fitted on every year, after this test.
