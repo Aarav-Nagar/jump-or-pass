@@ -17,3 +17,17 @@ test('a card survives the address bar, a damaged one is refused', () => {
   for (const x of ['', 'HJ', 'HJ/W/next/', 'XX/W/next/1.6=o', 'HJ/W/next/1.6=o,1.5=x', 'HJ/W/next/1.5=xxx,1.6=o', 'HJ/W/next/%E0%=o', '<b>/W/next/1.6=o']) assert.equal(decode(x), null, x);
 });
 test('every example card is legal and ready to answer', () => { for (const e of ['HJ', 'PV']) for (const g of 'MW') for (const f of [true, false]) { const s = example(e, g, f); assert.ok(s.bars.every((b, i) => !b.error && (!i || b.m > s.bars[i - 1].m))); assert.ok(ask(s.cells, s.bars.map((b) => b.text)).ready); } });
+
+test('the printed card can be rehearsed for either miss count at every listed rise', async () => {
+  const { rehearsal } = await import('../docs/js/meet.js');
+  const { PIT } = await import('../docs/data.js');
+  for (const row of PIT) for (const misses of [1, 2]) {
+    const rise = parseInt(row.label, 10);
+    const s = decode(encode(rehearsal(row.ev, rise, misses)));
+    assert.equal(s.rehearsal, true);
+    assert.equal(s.ev, row.ev);
+    assert.equal(follow(s.cells).left, 3 - misses);
+    assert.equal(Math.round(100 * (s.bars[4].m - s.bars[3].m)), rise);
+    assert.equal(follow(press(s.cells, 'x')).out, misses === 2);
+  }
+});

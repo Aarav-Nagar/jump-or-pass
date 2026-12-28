@@ -1,7 +1,7 @@
 // Start-up, the three screens and the address bar.
 import * as DATA from '../data.js';
 import { play } from './play.js';
-import { meet } from './meet.js';
+import { meet, rehearsal, encode } from './meet.js';
 
 const $ = (id) => document.getElementById(id), phone = matchMedia('(max-width:900px)');
 const announce = (t) => { $('say').textContent = ''; setTimeout(() => { $('say').textContent = t; }, 60); };
@@ -31,6 +31,7 @@ function findings() {
   picker.innerHTML = '<label>Only the next bar counts. Pick the rise <select></select></label><p role="status"></p><aside>These are model decisions, not clearance odds. Only 536 of 10,694 decisions were actual passes. Not tested on school meets.</aside>';
   const select = picker.querySelector('select');
   DATA.PIT.forEach((r, i) => select.add(new Option((r.ev === 'HJ' ? 'High jump' : 'Pole vault') + ' · ' + r.label, i)));
+  select.selectedIndex = DATA.PIT.findIndex(row => row.ev === 'HJ' && row.label === '4 cm');
   function compareMisses() {
     const row = DATA.PIT[select.selectedIndex];
     picker.querySelector('p').replaceChildren(...row.cells.map((c, i) => {
@@ -48,10 +49,24 @@ function findings() {
         mark.append(name, bar, c[key] > 0 && c[key] < 1 ? '<1' : String(Math.round(c[key])));
         line.append(mark);
       }
+      const trial = document.createElement('a');
+      const rise = parseInt(row.label, 10);
+      trial.href = '#meet/' + encode(rehearsal(row.ev, rise, i + 1));
+      trial.textContent = 'Try ' + rise + ' cm on a sample card with ' + (i ? 'two misses' : 'one miss');
+      line.append(trial);
       return line;
     }));
   }
   select.onchange = compareMisses;
+  const jumpTo = document.createElement('a');
+  jumpTo.href = '#findings/compare';
+  jumpTo.textContent = 'Compare misses';
+  jumpTo.onclick = event => {
+    if (location.hash === jumpTo.hash) { event.preventDefault(); route(); }
+  };
+  $('pit').querySelector('.tools').append(jumpTo);
+  picker.id = 'compare';
+  picker.tabIndex = -1;
   $('pit').after(picker);
   compareMisses();
   $('pit-print').onclick = () => print();
@@ -74,6 +89,10 @@ function route() {
   if (to === 'meet') M.show(rest.join('/'));
   if (to === 'findings' && !$('found').innerHTML) findings();
   if (screen !== to || to === 'play') scrollTo(0, 0);
+  if (to === 'findings' && rest[0] === 'compare') {
+    $('compare').focus({ preventScroll: true });
+    $('compare').scrollIntoView({ block: 'center' });
+  }
   screen = to;
 }
 addEventListener('hashchange', route);

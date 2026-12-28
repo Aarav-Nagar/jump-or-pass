@@ -4,6 +4,8 @@
 
 [**Open the site**](https://aarav-nagar.github.io/jump-or-pass/) · [Full details](DETAILS.md)
 
+[Compare one miss with two](https://aarav-nagar.github.io/jump-or-pass/#findings/compare). Pick a rise, open a sample card and see the next decision before recording another miss. OpenAI Codex helped develop this comparison.
+
 ![A real final: choose to jump again or pass](design/final/play-desktop.png)
 
 ## What it does

@@ -185,7 +185,9 @@ legend{padding:0;margin-bottom:3px;color:var(--soft);font-weight:700}
 .seg span{height:44px;padding:0 12px;border:1.5px solid var(--ink);background:var(--cream);display:flex;align-items:center;margin-right:-1.5px;white-space:nowrap;font-weight:700}
 .seg input:checked+span{background:var(--ink);color:#fff6df}
 .seg input:focus-visible+span{outline:3px solid var(--pen);outline-offset:2px;position:relative;z-index:2}
-.need{display:flex;align-items:flex-end;gap:10px}
+.see-plan { display: none; }
+.pickbar { font-weight: 700; white-space: nowrap; }
+.need{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
 .need select{font-weight:700;border:2px solid var(--pen);min-width:86px;background:#fff9ec}
 .mycard{
   display:grid;grid-template-columns:76px repeat(var(--n),minmax(0,1fr));margin:16px 10px 0;
@@ -333,6 +335,8 @@ legend{padding:0;margin-bottom:3px;color:var(--soft);font-weight:700}
   .form>fieldset legend{position:absolute;clip-path:inset(50%)}
   .seg span{padding:0 7px}
   .form>fieldset:nth-of-type(3){position:absolute;right:0;top:8px}
+  .see-plan { display: inline-block; color: var(--pen); margin-left: .3em; }
+  .need .seg span { white-space: normal; line-height: 1.05; }
   .need{width:100%;gap:6px;justify-content:space-between}
   .need select{min-width:0;width:78px;padding:0 2px}
   .mycard{display:block;margin:14px 0 0;padding:0}
@@ -344,7 +348,7 @@ legend{padding:0;margin-bottom:3px;color:var(--soft);font-weight:700}
   .bar button .mk{margin:0}
   .bar.on{background:var(--field)}
   .bar i{height:28px;background:#fff9ec}
-  .short{display:block;font-weight:700;font-size:17px;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .short{display:block;font-weight:700;font-size:17px;margin-bottom:6px;white-space:normal}
   .pad{gap:6px}
   .pad button{flex:1 1 0;height:56px;padding:0;flex-direction:column;gap:0;line-height:1.2}
   #meet-screen.typing .dock{position:static;border:0}
@@ -382,3 +386,7 @@ legend{padding:0;margin-bottom:3px;color:var(--soft);font-weight:700}
 .pit-read small{display:grid;grid-template-columns:5rem 1fr 3ch;align-items:center;gap:.5rem;margin-top:.4rem;font:inherit;font-variant-numeric:tabular-nums}
 .pit-read meter{width:100%;height:1.2rem}
 @media print{.pit-read{display:none}}
+
+.next-miss { border-left: 3px solid var(--pen); background: var(--field); padding: 8px 12px; }
+.next-miss b { display: block; color: var(--pen); }
+.pit-read a { display: inline-block; margin-top: .6rem; padding: .45rem 0; color: var(--pen); font-weight: 700; }

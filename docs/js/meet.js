@@ -66,14 +66,26 @@ const START = {
 export function example(ev = 'HJ', sex = 'W', feet = false) {
   const bars = START[ev + sex][+feet].map((t) => parseHeight(t, ev)); return { ev, sex, feet, bars, cells: ['-', 'o', 'o', 'xx', '', '', ''], goal: 'next', sample: true };
 }
+// Rehearse the selected rise with every other bar and prior result held fixed.
+export function rehearsal(ev, rise, misses) {
+  const card = example(ev);
+  const now = card.bars[3].m;
+  for (let i = 4; i < card.bars.length; i++) {
+    card.bars[i] = parseHeight((now + (i - 3) * rise / 100).toFixed(2), ev);
+  }
+  card.cells[3] = 'x'.repeat(misses);
+  card.rehearsal = true;
+  return card;
+}
+
 /** The card as the part of the address after #meet/, and back. A damaged address gives null. */
-export const encode = (s) => [s.ev, s.sex, s.goal === 'next' || s.goal === 'best' ? s.goal : encodeURIComponent(s.goal), s.bars.map((b, i) => encodeURIComponent(b.text) + '=' + s.cells[i]).join(',')].join('/');
+export const encode = (s) => [s.ev, s.sex, s.goal === 'next' || s.goal === 'best' ? s.goal : encodeURIComponent(s.goal), s.bars.map((b, i) => encodeURIComponent(b.text) + '=' + s.cells[i]).join(',')].join('/') + (s.rehearsal ? '/sample' : '');
 export function decode(str) {
   try {
     const [ev, sex, goal, list] = str.split('/'); if (!RANGE[ev] || !/^[MW]$/.test(sex) || !list) return null;
     const pairs = list.split(',').map((p) => { const k = p.lastIndexOf('='); return [parseHeight(decodeURIComponent(p.slice(0, k)), ev), p.slice(k + 1)]; }), bars = pairs.map((p) => p[0]), cells = pairs.map((p) => p[1]);
     if (bars.length > MOST || bars.some((b, i) => b.error || (i && b.m <= bars[i - 1].m)) || !legal(cells)) return null;
-    return { ev, sex, feet: bars.at(-1).feet, bars, cells, goal: decodeURIComponent(goal), sample: false };
+    return { ev, sex, feet: bars.at(-1).feet, bars, cells, goal: decodeURIComponent(goal), sample: false, rehearsal: str.endsWith("/sample") };
   } catch { return null; }
 }
 
@@ -85,13 +97,20 @@ export function meet(root, { PARAMS, announce, save }) {
   const part = Object.fromEntries([...root.children].map((e) => [e.dataset.part, e])), old = {};
   const put = (k, html) => { if (old[k] !== html) { part[k].innerHTML = html; old[k] = html; } };
   const keep = () => past.push(structuredClone(s));
-  const change = (next) => { keep(); s = { ...s, ...next, sample: false }; error = null; copied = false; draw(); };
+  const change = (next) => { keep(); s = { ...s, ...next, sample: false, rehearsal: false }; error = null; copied = false; draw(); };
 
   function draw() {
     const key = document.activeElement?.dataset?.k; // put the cursor back where it was
     render(); if (key && document.activeElement?.dataset?.k !== key) root.querySelector(`[data-k="${key}"]:not(:disabled)`)?.focus({ preventScroll: true });
     save(s.sample ? '' : encode(s));
   }
+  root.addEventListener('click', event => {
+    if (!event.target.closest('.see-plan')) return;
+    event.preventDefault();
+    const preview = root.querySelector('.next-miss');
+    preview.focus({ preventScroll: true });
+    preview.scrollIntoView({ block: 'center' });
+  });
   const labels = () => s.bars.map((b) => esc(b.text));
 
   function render() {
@@ -99,7 +118,7 @@ export function meet(root, { PARAMS, announce, save }) {
     const open = s.bars.map((_, i) => i).filter((i) => i >= Math.min(st.at, L.length - 1) && i <= st.at + AHEAD), want = s.bars.findIndex((b) => b.text === s.goal);
     const target = open.includes(want) ? want : Math.min(st.at + 1, L.length - 1), mode = s.goal === 'best' ? 'best' : 'bar';
     put('form', `<h1>Your meet</h1><div class="form">${seg('ev', 'Event', s.ev, [['HJ', 'High jump'], ['PV', 'Pole vault']])}${seg('sex', 'Athlete', s.sex, [['W', 'Girls / women'], ['M', 'Boys / men']])}${seg('feet', 'Heights in', String(s.feet), [['false', 'Metres'], ['true', 'Feet and inches']])}
-      <div class="need">${seg('goal', 'What do you need?', mode, [['bar', 'Clear a certain bar'], ['best', 'Best height I can get']])}<label class="pickbar"${mode === 'best' ? ' hidden' : ''}><span class="sr">Bar to clear</span><select data-k="target">${open.map((i) => `<option value="${esc(s.bars[i].text)}"${i === target ? ' selected' : ''}>${L[i]}</option>`).join('')}</select></label></div></div>`);
+      <div class="need">${seg('goal', 'What do you need?', mode, [['bar', 'Clear a certain bar'], ['best', 'Best height I can get']])}<label class="pickbar"${mode === 'best' ? ' hidden' : ''}><span>Target </span><select data-k="target">${open.map((i) => `<option value="${esc(s.bars[i].text)}"${i === target ? ' selected' : ''}>${L[i]}</option>`).join('')}</select></label></div></div>`);
     put('card', `<div class="mycard" style="--n:${L.length}" role="group" aria-label="Your card"><div class="names" aria-hidden="true"><span>Bar</span><span>Marks</span></div>${L.map((t, i) => {
       const c = s.cells[i], on = i === st.at && !st.out, can = choices(s.cells, i).length > 1;
       return `<div class="bar${on ? ' on' : ''}"><input data-k="h${i}" value="${error?.i === i ? esc(error.raw) : t}" aria-label="Bar ${i + 1} height" autocomplete="off" spellcheck="false"${error?.i === i ? ' aria-invalid="true" aria-describedby="err"' : ''}><button data-k="c${i}" ${can ? '' : 'disabled '}aria-label="${t}: ${say(c)}${can ? '. Tap to change' : ''}">${marks(c, i * 3 + 1)}${on ? '<i></i>' : ''}</button></div>`;
@@ -108,9 +127,9 @@ export function meet(root, { PARAMS, announce, save }) {
     const v = st.ready ? verdict(PARAMS, s.ev + s.sex, s.bars.map((b) => b.m), s.cells, st.at, mode === 'best' ? { type: 'mark' } : { type: 'reach', i: target }) : null;
     const asMark = (cm) => write(cm / 100, s.feet), unit = v?.type === 'mark' ? '' : ' in 100';
     const n = (x) => (v.type === 'mark' ? asMark(x) : x < 1 ? 'under 1' : x), short = !v ? st.head : v.side === 'close' ? `Too close to call: ${v.jump === v.pass ? `${n(v.jump)}${unit} either way` : `${n(v.jump)} or ${n(v.pass)}${unit}`}` : `${v.side === 'pass' ? 'Pass' : 'Jump'} at ${L[st.at]}: ${n(v[v.side])}${unit}, against ${n(v[v.side === 'pass' ? 'jump' : 'pass'])}`;
-    put('dock', `<p class="short">${short} <small>Not tested on school meets.</small></p><div class="pad" role="group" aria-label="Write the next mark">${key('o', 'Cleared')}${key('x', 'Missed')}${key('-', 'Passed')}<button data-k="undo" class="undo"${past.length ? '' : ' disabled'}>Undo</button></div>`);
+    put('dock', `<p class="short">${short} ${v ? '<a class="see-plan" href="#plan">Next miss</a>' : ''} <small>Not tested on school meets.</small></p><div class="pad" role="group" aria-label="Write the next mark">${key('o', 'Cleared')}${key('x', 'Missed')}${key('-', 'Passed')}<button data-k="undo" class="undo"${past.length ? '' : ' disabled'}>Undo</button></div>`);
     const r = sel != null && sel < L.length ? sel : L.length - 1;
-    put('tools', `<p class="err" id="err" role="alert">${error ? esc(error.text) : ''}</p><p class="hint">${s.sample ? 'This is an example card. Change it to yours.' : 'Tap any marks to change them.'}</p><div class="tools"><button data-k="add"${L.length >= MOST ? ' disabled' : ''}>Add a bar</button><button data-k="remove"${L.length > 2 ? '' : ' disabled'}>Remove ${L[r]}</button><button data-k="clear"${s.cells.some(Boolean) ? '' : ' disabled'}>Clear the marks</button><button data-k="copy">${copied ? 'Link copied' : 'Copy a link to this card'}</button></div>`);
+    put('tools', `<p class="err" id="err" role="alert">${error ? esc(error.text) : ''}</p><p class="hint">${s.sample || s.rehearsal ? 'Sample · This is an example card. Change it to yours.' : 'Tap any marks to change them.'}</p><div class="tools"><button data-k="add"${L.length >= MOST ? ' disabled' : ''}>Add a bar</button><button data-k="remove"${L.length > 2 ? '' : ' disabled'}>Remove ${L[r]}</button><button data-k="clear"${s.cells.some(Boolean) ? '' : ' disabled'}>Clear the marks</button><button data-k="copy">${copied ? 'Link copied' : 'Copy a link to this card'}</button></div>`);
 
     const caveat = '<p class="caveat">Built from championship rounds. It has not been tested on school meets.</p>';
     if (!v) put('result', `<div class="answer"><h1 class="h">${st.head}</h1><p>${st.text}</p>${caveat}</div>`);
@@ -119,7 +138,14 @@ export function meet(root, { PARAMS, announce, save }) {
       const rows = B.map((b, i) => ({ h: b.m, label: L[i], kind: i === st.at ? 'now' : i === st.at + 1 ? 'next' : '', note: i === st.at ? 'the bar now' : i === st.at + 1 ? `next, ${gap(B[st.at].m, b.m)} higher` : s.cells[i].endsWith('o') ? 'cleared' : '' }));
       if (v.type === 'mark') rows.push(...['jump', 'pass'].map((k) => ({ h: v[k] / 100, label: asMark(v[k]), kind: 'avg', note: `average best if you ${k}` })));
       const u = s.ev === 'HJ' ? (s.feet ? { m: 2 * INCH, text: '2 in', tick: INCH / 2 } : { m: 0.05, text: '5 cm' }) : s.feet ? { m: 6 * INCH, text: '6 in', tick: INCH } : { m: 0.2, text: '20 cm' };
-      put('result', `<div class="answer"><h1 class="h">${text}</h1><p>${doubt(v)} ${why(L, st.at, st.left, v.goal)}${v.first && mode === 'best' ? ' Nothing is cleared yet, so this counts getting any height at all.' : ''}</p>${caveat}</div>
+      let rehearsalText;
+      if (st.left === 1) {
+        rehearsalText = `A miss at ${L[st.at]} ends your meet. Pass and you have one try at ${L[st.at + 1]}. A clearance resets the count to three.`;
+      } else {
+        const after = verdict(PARAMS, s.ev + s.sex, B.map(b => b.m), press(s.cells, 'x'), st.at, mode === 'best' ? { type: 'mark' } : { type: 'reach', i: target });
+        rehearsalText = `One try would remain. ${sentence(after, L[target], { mark: asMark })} ${doubt(after)}`;
+      }
+      put('result', `<div class="answer"><h1 class="h">${text}</h1><p>${doubt(v)} ${why(L, st.at, st.left, v.goal)}${v.first && mode === 'best' ? ' Nothing is cleared yet, so this counts getting any height at all.' : ''}</p><p class="next-miss" tabindex="-1"><b>If you miss here again</b> ${rehearsalText}</p>${caveat}</div>
         ${v.type === 'mark' ? '' : counts(v, L[st.at], L[st.at + 1], L[target])}<div class="under">${strip(rows, u)}</div>`);
     }
     clearTimeout(timer); const words = v ? sentence(v, L[target], { mark: asMark }) : st.head;
@@ -175,5 +201,5 @@ export function meet(root, { PARAMS, announce, save }) {
       render();
     }
   });
-  return { show(str) { const d = str && decode(str); if (d && encode(d) !== encode(s)) { s = d; past = []; error = null; } render(); save(s.sample ? '' : encode(s)); } };
+  return { show(str) { const d = str && decode(str); if (d && (s.sample || encode(d) !== encode(s))) { s = d; past = []; error = null; } render(); save(s.sample ? '' : encode(s)); } };
 }
