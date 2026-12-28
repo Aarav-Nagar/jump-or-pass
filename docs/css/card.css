@@ -171,6 +171,23 @@ legend{padding:0;margin-bottom:3px;color:var(--soft)}
 
 /* what the cards show */
 #findings-screen>h1{padding:18px 0 14px 10px}
+.pit{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;border-top:2px solid var(--ink);padding:18px 10px 24px}
+.pit h2{font-size:var(--l);line-height:1.15;margin-bottom:10px}
+.pit ol{margin:0;padding-left:1.3em}
+.pit li{margin-bottom:8px}
+.pit .note{margin-top:12px;color:var(--soft)}
+.pit .tools{display:flex;flex-wrap:wrap;gap:0 22px;align-items:center;margin-top:6px}
+.pit .tools a{color:var(--pen);text-underline-offset:3px;line-height:44px}
+.pit table{border-collapse:collapse;width:100%;align-self:start;border-bottom:2px solid var(--ink)}
+.pit th,.pit td{padding:8px 10px;text-align:left;border-top:1px solid var(--rule);font-weight:500}
+.pit thead th{border:0;color:var(--soft)}
+.pit .ev th{background:var(--band);font-weight:700}
+.pit td b{font-size:var(--m)}
+.pit td span{white-space:nowrap}
+.pit td.pass{background:var(--field)}
+.pit td.pass b{color:var(--pen)}
+.pit .url{display:none}
+.pit td.close b,.pit td.mixed b{color:var(--soft);font-weight:500}
 .finding{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px;border-top:1px solid var(--ink);padding:18px 10px 24px}
 .finding h2,.how h2{font-size:var(--l);line-height:1.15;margin-bottom:8px}
 .bars{grid-template-columns:1fr;gap:14px}
@@ -272,6 +289,9 @@ legend{padding:0;margin-bottom:3px;color:var(--soft)}
   .under{padding:0}
 
   #findings-screen>h1{padding:14px 0 10px}
+  .pit{grid-template-columns:1fr;gap:16px;padding:16px 0 22px}
+  .pit th,.pit td{padding:8px 6px}
+  .pit td b{display:block}
   .finding{grid-template-columns:1fr;gap:16px;padding:16px 0 22px}
   .bars{grid-template-columns:1fr;gap:18px}
   .bars .fig p{grid-template-columns:1fr auto;gap:0 12px}
@@ -280,3 +300,4 @@ legend{padding:0;margin-bottom:3px;color:var(--soft)}
   .how h2{margin:0}
 }
 @media(prefers-reduced-motion:reduce){*,*::before{animation-duration:.001s!important;animation-delay:0s!important}}
+@media print{header,#found,.how,#findings-screen>h1,.pit .tools{display:none!important}.pit{grid-template-columns:1fr;border:0;gap:18px}.pit .url{display:block;margin-top:8px}.pit *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}

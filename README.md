@@ -12,7 +12,7 @@ High jumpers and pole vaulters get about a minute to make this choice. Jump or P
 
 - **Real moments:** eight decisions from Olympic, world and European finals. Choose first, then see what the athlete did and what the numbers said.
 - **Your meet:** put in your own results so far, the bars and your target. The answer updates as you tap.
-- **What the cards show:** what 56,636 championship attempts say about passing.
+- **What the cards show:** what 56,636 championship attempts say about passing, and a one-page card for the pit you can print.
 
 ## How it works
 

@@ -100,6 +100,148 @@
    "n": 644
   }
  ],
+ "pit": [
+  {
+   "ev": "HJ",
+   "label": "2 cm",
+   "cells": [
+    {
+     "n": 926,
+     "jump": 12.6,
+     "close": 60.8,
+     "pass": 26.6,
+     "lean": "close"
+    },
+    {
+     "n": 643,
+     "jump": 12.8,
+     "close": 84.6,
+     "pass": 2.6,
+     "lean": "close"
+    }
+   ]
+  },
+  {
+   "ev": "HJ",
+   "label": "3 cm",
+   "cells": [
+    {
+     "n": 1444,
+     "jump": 27.4,
+     "close": 63.6,
+     "pass": 8.9,
+     "lean": "close"
+    },
+    {
+     "n": 973,
+     "jump": 24.9,
+     "close": 74.8,
+     "pass": 0.3,
+     "lean": "close"
+    }
+   ]
+  },
+  {
+   "ev": "HJ",
+   "label": "4 cm",
+   "cells": [
+    {
+     "n": 647,
+     "jump": 61.1,
+     "close": 38.9,
+     "pass": 0.0,
+     "lean": "jump"
+    },
+    {
+     "n": 356,
+     "jump": 45.8,
+     "close": 54.2,
+     "pass": 0.0,
+     "lean": "close"
+    }
+   ]
+  },
+  {
+   "ev": "HJ",
+   "label": "5 cm",
+   "cells": [
+    {
+     "n": 415,
+     "jump": 80.0,
+     "close": 20.0,
+     "pass": 0.0,
+     "lean": "jump"
+    },
+    {
+     "n": 180,
+     "jump": 59.4,
+     "close": 40.6,
+     "pass": 0.0,
+     "lean": "jump"
+    }
+   ]
+  },
+  {
+   "ev": "PV",
+   "label": "5 cm",
+   "cells": [
+    {
+     "n": 1260,
+     "jump": 11.3,
+     "close": 37.6,
+     "pass": 51.1,
+     "lean": "pass"
+    },
+    {
+     "n": 891,
+     "jump": 5.7,
+     "close": 40.6,
+     "pass": 53.6,
+     "lean": "pass"
+    }
+   ]
+  },
+  {
+   "ev": "PV",
+   "label": "10 cm",
+   "cells": [
+    {
+     "n": 1187,
+     "jump": 45.1,
+     "close": 25.4,
+     "pass": 29.5,
+     "lean": "mixed"
+    },
+    {
+     "n": 719,
+     "jump": 28.4,
+     "close": 52.0,
+     "pass": 19.6,
+     "lean": "close"
+    }
+   ]
+  },
+  {
+   "ev": "PV",
+   "label": "15 cm or more",
+   "cells": [
+    {
+     "n": 475,
+     "jump": 75.4,
+     "close": 14.3,
+     "pass": 10.3,
+     "lean": "jump"
+    },
+    {
+     "n": 214,
+     "jump": 57.9,
+     "close": 40.2,
+     "pass": 1.9,
+     "lean": "jump"
+    }
+   ]
+  }
+ ],
  "findings": [
   {
    "title": "For your best height, jump.",

@@ -25,5 +25,5 @@ const MOMENTS = PICK.map(([title, athlete, h, m, short, note, stake]) => {
     field: r.rows.map((x, i) => ({ name: x.name, cells: x.cells.map((c) => c || ''), place: 1 + all.filter((o) => cmp(o, all[i]) < 0).length })).sort((a, b) => a.place - b.place), source: `https://en.wikipedia.org/w/index.php?oldid=${r.rev}` };
 });
 const PARAMS = Object.fromEntries(Object.entries(M).map(([k, v]) => [k, v.params])); PARAMS.cal = JSON.parse(readFileSync('data/adjust.json')).cal;
-writeFileSync('docs/data.js', `// Made by tools/build_site.mjs. Results from Wikipedia contributors, CC BY-SA 4.0.\nexport const PARAMS = ${JSON.stringify(PARAMS)};\nexport const MOMENTS = ${JSON.stringify(MOMENTS)};\nexport const FINDINGS = ${JSON.stringify(F.findings)};\nexport const FACTS = ${JSON.stringify(F.facts)};\n`);
+writeFileSync('docs/data.js', `// Made by tools/build_site.mjs. Results from Wikipedia contributors, CC BY-SA 4.0.\nexport const PARAMS = ${JSON.stringify(PARAMS)};\nexport const MOMENTS = ${JSON.stringify(MOMENTS)};\nexport const FINDINGS = ${JSON.stringify(F.findings)};\nexport const PIT = ${JSON.stringify(F.pit)};\nexport const FACTS = ${JSON.stringify(F.facts)};\n`);
 for (const m of MOMENTS) console.log(m.id, m.did, m.heights[m.at], m.before[m.at], m.after.join(','), m.field.slice(0, 4).map((f) => f.place + f.name).join('; '));
