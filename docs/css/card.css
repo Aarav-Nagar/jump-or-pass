@@ -374,3 +374,11 @@ legend{padding:0;margin-bottom:3px;color:var(--soft);font-weight:700}
   .pit td span{display:none}
   .pit *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+.pit-read{border-block:2px solid currentColor;margin:1rem 0;padding:1rem 0;font-size:1rem}
+.pit-read select{font:inherit;color:inherit;background:transparent;padding:.3rem;max-width:100%}
+.pit-read p{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:1.5rem}
+.pit-read strong{display:block;font-size:1.18rem;margin-bottom:.35rem}
+.pit-read small{display:grid;grid-template-columns:5rem 1fr 3ch;align-items:center;gap:.5rem;margin-top:.4rem;font:inherit;font-variant-numeric:tabular-nums}
+.pit-read meter{width:100%;height:1.2rem}
+@media print{.pit-read{display:none}}

@@ -26,6 +26,34 @@ function findings() {
     <p class="tools"><button type="button" id="pit-print">Print this card</button> <a href="#meet">Work out your own card</a></p></div>
     <table><thead><tr><th scope="col">Next bar is higher by</th><th scope="col">1 miss</th><th scope="col">2 misses</th></tr></thead>
     <tbody><tr class="ev"><th colspan="3" scope="rowgroup">High jump</th></tr>${rows('HJ')}</tbody><tbody><tr class="ev"><th colspan="3" scope="rowgroup">Pole vault</th></tr>${rows('PV')}</tbody></table>`;
+  const picker = document.createElement('div');
+  picker.className = 'pit-read';
+  picker.innerHTML = '<label>Only the next bar counts. Pick the rise <select></select></label><p role="status"></p><aside>These are model decisions, not clearance odds. Only 536 of 10,694 decisions were actual passes. Not tested on school meets.</aside>';
+  const select = picker.querySelector('select');
+  DATA.PIT.forEach((r, i) => select.add(new Option((r.ev === 'HJ' ? 'High jump' : 'Pole vault') + ' · ' + r.label, i)));
+  function compareMisses() {
+    const row = DATA.PIT[select.selectedIndex];
+    picker.querySelector('p').replaceChildren(...row.cells.map((c, i) => {
+      const line = document.createElement('span');
+      const title = document.createElement('strong');
+      const call = c.lean === 'mixed' ? 'Mixed' : c.lean === 'close' ? 'Too close' : (c[c.lean] >= 60 ? 'Leans ' : 'Slight lean to ') + c.lean;
+      title.textContent = call + ' · ' + (i ? 'Two misses · one try left' : 'One miss · two tries left') + ' if you pass';
+      line.append(title, c.n.toLocaleString('en-US') + ' past situations. Out of 100, the model favored each option this often (rounded).');
+      for (const [key, name] of [['jump','Jump'],['close','Too close'],['pass','Pass']]) {
+        const bar = document.createElement('meter');
+        bar.max = 100;
+        bar.value = c[key];
+        bar.setAttribute('aria-label',name);
+        const mark = document.createElement('small');
+        mark.append(name, bar, c[key] > 0 && c[key] < 1 ? '<1' : String(Math.round(c[key])));
+        line.append(mark);
+      }
+      return line;
+    }));
+  }
+  select.onchange = compareMisses;
+  $('pit').after(picker);
+  compareMisses();
   $('pit-print').onclick = () => print();
   $('found').innerHTML = DATA.FINDINGS.map((f) => `<section class="finding"><div><h2>${f.title}</h2><p>${f.text}</p><p class="key">Blue is the share ${f.unit}.</p></div>
     <div class="bars">${f.bars.map((b) => `<div class="fig"><p><b>${b.label}</b> <strong>${Math.round(b.value)} in 100</strong> <span>${num(b.n)} moments</span></p><i style="--v:${b.value}"></i></div>`).join('')}</div></section>`).join('');
