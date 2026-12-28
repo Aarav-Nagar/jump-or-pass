@@ -184,7 +184,6 @@ legend{padding:0;margin-bottom:3px;color:var(--soft)}
 .pit .ev th{background:var(--band);font-weight:700}
 .pit td b{font-size:var(--m)}
 .pit td span{white-space:nowrap}
-.pit td.pass{background:var(--field)}
 .pit td.pass b{color:var(--pen)}
 .pit .url{display:none}
 .pit td.close b,.pit td.mixed b{color:var(--soft);font-weight:500}
@@ -300,4 +299,4 @@ legend{padding:0;margin-bottom:3px;color:var(--soft)}
   .how h2{margin:0}
 }
 @media(prefers-reduced-motion:reduce){*,*::before{animation-duration:.001s!important;animation-delay:0s!important}}
-@media print{header,#found,.how,#findings-screen>h1,.pit .tools{display:none!important}.pit{grid-template-columns:1fr;border:0;gap:18px}.pit .url{display:block;margin-top:8px}.pit *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{header,#found,.how,#findings-screen>h1,.pit .tools{display:none!important}.pit{grid-template-columns:1fr;border:0;gap:18px}.pit .url{display:block;margin-top:8px}.pit td span{display:none}.pit *{-webkit-print-color-adjust:exact;print-color-adjust:exact}}

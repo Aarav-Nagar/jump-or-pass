@@ -12,11 +12,16 @@ const P = play($('play-screen'), ctx), M = meet($('meet-screen'), ctx);
 /* What the cards show: every share as pen marks out of a hundred. A finding's unit reads "of ...". */
 function findings() {
   const num = (n) => n.toLocaleString('en'), F = DATA.FACTS;
-  const word = { jump: 'Leans jump', pass: 'Leans pass', close: 'Too close', mixed: 'Mixed' }, cell = (c) => `<td class="${c.lean}"><b>${word[c.lean]}</b> <span>${c.lean === 'mixed' ? `${Math.round(c.jump)} jump, ${Math.round(c.pass)} pass` : Math.round(c[c.lean]) + ' in 100'}</span></td>`;
+  const cell = (c) => { const top = c[c.lean], word = c.lean === 'close' ? 'Too close' : c.lean === 'mixed' ? 'Mixed' : (top >= 60 ? 'Leans ' : 'Slight lean to ') + c.lean;
+    return `<td class="${c.lean}"><b>${word}</b> <span>${c.lean === 'mixed' ? `${Math.round(c.jump)}% jump, ${Math.round(c.pass)}% pass` : Math.round(top) + '% of cases'}</span></td>`; };
   const rows = (ev) => DATA.PIT.filter((r) => r.ev === ev).map((r) => `<tr><th scope="row">${r.label}</th>${r.cells.map(cell).join('')}</tr>`).join('');
-  $('pit').innerHTML = `<div><h2 id="pit-title">A card for the pit</h2>
-    <ol><li><b>Would clearing this bar move you up, or do you just want your best height?</b> Jump.</li><li><b>Only the next bar helps?</b> Find the step up to it and your misses in a row.</li><li><b>Too close, or mixed?</b> Go with how the last attempt looked. The numbers can’t see that.</li></ol>
-    <p class="note">Each count is how often our numbers gave that answer in real finals, for clearing the next bar. It is not your chance of clearing it. Championship finals only. Not tested on school meets.</p>
+  $('pit').innerHTML = `<div><h2 id="pit-title">Missed? Jump again or pass</h2>
+    <ol><li><b>Would clearing this bar move you up, or do you just want your best height?</b> Jump.</li>
+    <li><b>Only the next bar would move you up?</b> Find how much higher it is, and your misses in a row.</li>
+    <li><b>It leans one way?</b> Start there. Change it if the athlete is hurt or worn out.</li>
+    <li><b>Too close, or mixed?</b> The numbers don’t settle it. Go with how the last attempt looked.</li></ol>
+    <p><b>Misses carry over.</b> Pass after two misses and you get one try at the next bar.</p>
+    <p class="note">Each answer is the one our model gave most often in past championship finals. It is not your chance of clearing the bar. Too close means a gap under 4 in 100, or our two versions of the model disagreed. Pass advice is the least certain: only ${DATA.FACTS.passes} of ${DATA.FACTS.moments.toLocaleString('en-US')} moments were real passes. Not tested on school meets. Step not listed? This card doesn’t cover it.</p>
     <p class="url">aarav-nagar.github.io/jump-or-pass</p>
     <p class="tools"><button type="button" id="pit-print">Print this card</button> <a href="#meet">Work out your own card</a></p></div>
     <table><thead><tr><th scope="col">Next bar is higher by</th><th scope="col">1 miss</th><th scope="col">2 misses</th></tr></thead>
