@@ -390,3 +390,11 @@ legend{padding:0;margin-bottom:3px;color:var(--soft);font-weight:700}
 .next-miss { border-left: 3px solid var(--pen); background: var(--field); padding: 8px 12px; }
 .next-miss b { display: block; color: var(--pen); }
 .pit-read a { display: inline-block; margin-top: .6rem; padding: .45rem 0; color: var(--pen); font-weight: 700; }
+
+.cutoffs { margin: 18px 0; }
+.cutoffs h2 { font-size: 1.2em; margin: 0; }
+.cutoffs table { border-collapse: collapse; width: 100%; max-width: 34em; font-variant-numeric: tabular-nums; }
+.cutoffs th, .cutoffs td { padding: 6px 2px; border-bottom: 1px solid var(--ink); text-align: center; }
+.cutoffs caption { text-align: left; font-size: var(--s); margin: 8px 0; }
+.cutoffs tr > :first-child { text-align: left; }
+.cutoffs tr > :last-child { text-align: right; font-weight: bold; color: var(--pen); }

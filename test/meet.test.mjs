@@ -31,3 +31,12 @@ test('the printed card can be rehearsed for either miss count at every listed ri
     assert.equal(follow(press(s.cells, 'x')).out, misses === 2);
   }
 });
+test('a moving qualifying height changes the decision on the same attempts', async () => {
+  const { rehearsal, cutoffCalls } = await import('../docs/js/meet.js');
+  const { PARAMS } = await import('../docs/data.js');
+  const card = rehearsal('HJ', 4, 1);
+  assert.deepEqual(cutoffCalls(PARAMS, card).map(c => [c.side, c.jump, c.pass]),
+    [['jump', 61, 21], ['jump', 23, 18], ['close', 10, 7]]);
+  card.cells = press(press(card.cells, 'x'), 'x');
+  assert.deepEqual(cutoffCalls(PARAMS, card), []);
+});

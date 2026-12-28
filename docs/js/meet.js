@@ -91,6 +91,16 @@ export function decode(str) {
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
+// Hold the card fixed. The qualifying threshold can change while the athlete waits.
+export function cutoffCalls(params, card) {
+  const state = ask(card.cells, card.bars.map(b => b.text));
+  if (!state.ready) return [];
+  const heights = card.bars.map(b => b.m);
+  return heights.slice(state.at, state.at + 3).map((_, index) =>
+    verdict(params, card.ev + card.sex, heights, card.cells, state.at,
+      { type: 'reach', i: state.at + index }));
+}
+
 export function meet(root, { PARAMS, announce, save }) {
   let s = example(), past = [], sel = null, error = null, down = false, wait = false, copied = false, said = '', timer;
   root.innerHTML = '<div data-part="form"></div><div data-part="card"></div><div data-part="dock" class="dock"></div><div data-part="tools"></div><div data-part="result"></div>';
@@ -138,6 +148,17 @@ export function meet(root, { PARAMS, announce, save }) {
       const rows = B.map((b, i) => ({ h: b.m, label: L[i], kind: i === st.at ? 'now' : i === st.at + 1 ? 'next' : '', note: i === st.at ? 'the bar now' : i === st.at + 1 ? `next, ${gap(B[st.at].m, b.m)} higher` : s.cells[i].endsWith('o') ? 'cleared' : '' }));
       if (v.type === 'mark') rows.push(...['jump', 'pass'].map((k) => ({ h: v[k] / 100, label: asMark(v[k]), kind: 'avg', note: `average best if you ${k}` })));
       const u = s.ev === 'HJ' ? (s.feet ? { m: 2 * INCH, text: '2 in', tick: INCH / 2 } : { m: 0.05, text: '5 cm' }) : s.feet ? { m: 6 * INCH, text: '6 in', tick: INCH } : { m: 0.2, text: '20 cm' };
+      const calls = cutoffCalls(PARAMS, s);
+      const sides = new Set(calls.map(c => c.side));
+      const sensitivity = sides.has('jump') && sides.has('pass') ? 'The call reverses. Confirm the cutoff before deciding.' :
+        sides.size > 1 ? 'The cutoff changes whether there is a clear call. Confirm the height first.' :
+        sides.has('close') ? 'No tested cutoff gives a clear call.' :
+        'The model favours ' + (sides.has('jump') ? 'jumping' : 'passing') + ' at every cutoff shown.';
+      const comparison = `<section class="cutoffs"><h2>If the qualifying height moves</h2>
+        <p>${sensitivity}</p><table><caption>Modelled clearances per 100 for this card</caption>
+        <thead><tr><th scope="col">At least</th><th scope="col">Jump</th><th scope="col">Pass</th><th scope="col">Call</th></tr></thead>
+        <tbody>${calls.map(c => `<tr><th scope="row">${L[c.goal.i]}</th><td>${c.jump || '&lt;1'}</td><td>${c.pass || '&lt;1'}</td><td>${c.side === 'close' ? 'Too close' : c.side === 'pass' ? 'Pass' : 'Jump'}</td></tr>`).join('')}</tbody></table>
+        <p>If a rival finishes at ${L[st.at]}, read the ${L[st.at + 1]} row to beat that mark outright. A tie may depend on misses. These odds cover height, not final place.</p></section>`;
       let rehearsalText;
       if (st.left === 1) {
         rehearsalText = `A miss at ${L[st.at]} ends your meet. Pass and you have one try at ${L[st.at + 1]}. A clearance resets the count to three.`;
@@ -145,7 +166,7 @@ export function meet(root, { PARAMS, announce, save }) {
         const after = verdict(PARAMS, s.ev + s.sex, B.map(b => b.m), press(s.cells, 'x'), st.at, mode === 'best' ? { type: 'mark' } : { type: 'reach', i: target });
         rehearsalText = `One try would remain. ${sentence(after, L[target], { mark: asMark })} ${doubt(after)}`;
       }
-      put('result', `<div class="answer"><h1 class="h">${text}</h1><p>${doubt(v)} ${why(L, st.at, st.left, v.goal)}${v.first && mode === 'best' ? ' Nothing is cleared yet, so this counts getting any height at all.' : ''}</p><p class="next-miss" tabindex="-1"><b>If you miss here again</b> ${rehearsalText}</p>${caveat}</div>
+      put('result', `<div class="answer"><h1 class="h">${text}</h1><p>${doubt(v)} ${why(L, st.at, st.left, v.goal)}${v.first && mode === 'best' ? ' Nothing is cleared yet, so this counts getting any height at all.' : ''}</p><p class="next-miss" tabindex="-1"><b>If you miss here again</b> ${rehearsalText}</p>${comparison}${caveat}</div>
         ${v.type === 'mark' ? '' : counts(v, L[st.at], L[st.at + 1], L[target])}<div class="under">${strip(rows, u)}</div>`);
     }
     clearTimeout(timer); const words = v ? sentence(v, L[target], { mark: asMark }) : st.head;
