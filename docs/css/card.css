@@ -358,9 +358,11 @@ legend{padding:0;margin-bottom:3px;color:var(--soft);font-weight:700}
   .under{padding:0}
 
   #findings-screen>h1{padding:14px 0 10px}
-  .pit{grid-template-columns:1fr;gap:16px;padding:16px 14px 20px}
-  .pit th,.pit td{padding:8px 6px}
-  .pit td b{display:block}
+  .pit{grid-template-columns:minmax(0,1fr);gap:16px;padding:14px 10px 18px}
+  .pit table{font-size:14px}
+  .pit th,.pit td{padding:6px 4px}
+  .pit td b{display:block;font-size:16px}
+  .pit td span{white-space:normal}
   .finding{grid-template-columns:1fr;gap:16px;padding:16px 14px 20px}
   .bars{grid-template-columns:1fr;gap:18px}
   .bars .fig p{grid-template-columns:1fr auto;gap:0 12px}
@@ -398,3 +400,7 @@ legend{padding:0;margin-bottom:3px;color:var(--soft);font-weight:700}
 .cutoffs caption { text-align: left; font-size: var(--s); margin: 8px 0; }
 .cutoffs tr > :first-child { text-align: left; }
 .cutoffs tr > :last-child { text-align: right; font-weight: bold; color: var(--pen); }
+.sparse { display: block; margin-top: 2px; font-size: 12px; font-weight: 700; color: var(--clay); }
+.sparse-warn { display: block !important; grid-template-columns: none !important; color: var(--clay); font-weight: 700; }
+.countback-btn { padding: 6px 10px; border: 1.5px solid var(--ink); border-radius: 3px; background: var(--paper); font-size: 14px; font-weight: 700; }
+.countback-btn[aria-pressed='true'] { background: var(--ink); color: #fff6df; }

@@ -34,12 +34,19 @@ def cell(ev, lo, hi, m):
     interval = gap['interval']
     crosses = raw in ('jump', 'pass') and (not interval or (
         interval[0] <= 0 if raw == 'jump' else interval[1] >= 0))
-    return dict(n=len(q), observed_passes=int(q.passed.sum()), **s,
+    return dict(n=len(q), observed_passes=int(q.passed.sum()), sparse=bool(q.passed.sum() < 20), **s,
                 lean='close' if crosses else raw, rawLean=raw, gap=gap)
 
 pit = [dict(ev=ev, label=l, cells=[cell(ev, lo, hi, m) for m in (1, 2)]) for ev, l, lo, hi in (('HJ', '2 cm', 2, 2), ('HJ', '3 cm', 3, 3), ('HJ', '4 cm', 4, 4), ('HJ', '5 cm', 5, 5), ('PV', '5 cm', 5, 5), ('PV', '10 cm', 10, 10), ('PV', '15 cm or more', 15, 999))]
 real = json.loads((ROOT / 'data/adjust.json').read_text())['check']                  # finals from 2018, never used to fit
-o = dict(facts=dict(rounds=len(R), cards=sum(len(r['rows']) for r in R), attempts=sum(len(x['att']) for r in R for x in r['rows']), moments=n, passes=int(d.passed.sum()), mark_pass_better=int((d.mk == 2).sum()), first=min(r['year'] for r in R), last=max(r['year'] for r in R), check=real, useless=len(u), useless_passed=pc(u.passed), pass_better=int((u.v == 'pass').sum()), pass_better_jumped=int(((u.v == 'pass') & ~u.passed).sum())), hj_steps=hj, pv_steps=bars2, bars3=bars3, pit=pit)
+selection = dict(
+    passLater=pc(d[d.passed].later), jumpLater=pc(d[~d.passed].later),
+    hjPassTop=round(float(d[(d.ev == 'HJ') & d.passed].top.mean()), 2),
+    hjJumpTop=round(float(d[(d.ev == 'HJ') & ~d.passed].top.mean()), 2),
+    pvPassTop=round(float(d[(d.ev == 'PV') & d.passed].top.mean()), 2),
+    pvJumpTop=round(float(d[(d.ev == 'PV') & ~d.passed].top.mean()), 2),
+)
+o = dict(facts=dict(rounds=len(R), cards=sum(len(r['rows']) for r in R), attempts=sum(len(x['att']) for r in R for x in r['rows']), moments=n, passes=int(d.passed.sum()), mark_pass_better=int((d.mk == 2).sum()), first=min(r['year'] for r in R), last=max(r['year'] for r in R), check=real, selection=selection, useless=len(u), useless_passed=pc(u.passed), pass_better=int((u.v == 'pass').sum()), pass_better_jumped=int(((u.v == 'pass') & ~u.passed).sum())), hj_steps=hj, pv_steps=bars2, bars3=bars3, pit=pit)
 F = o['facts']; F['next_pass_better'] = pc(d.v == 'pass')
 o['findings'] = [
     dict(title='For your best height, jump.', text=f"We checked {n:,} moments in finals, after a miss with a higher bar still to come. Judged by the rule this site uses, passing never gave the higher best on average. It only helped when the next bar was the one that mattered, and then we count only gaps of at least 4 in 100.",

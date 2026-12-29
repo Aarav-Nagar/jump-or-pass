@@ -13,7 +13,8 @@ const P = play($('play-screen'), ctx), M = meet($('meet-screen'), ctx);
 function findings() {
   const num = (n) => n.toLocaleString('en'), F = DATA.FACTS;
   const cell = (c) => { const top = c[c.rawLean], word = c.lean === 'close' ? 'Too close' : c.lean === 'mixed' ? 'Mixed' : (top >= 60 ? 'Leans ' : 'Slight lean to ') + c.lean;
-    return `<td class="${c.lean}"><b>${word}</b> <span>${c.lean === 'mixed' ? `${Math.round(c.jump)}% jump, ${Math.round(c.pass)}% pass` : (c.lean !== c.rawLean ? 'meet range crosses zero' : (c.lean === 'close' ? 'model too close' : 'model chose ' + c.lean) + ' in ' + Math.round(top) + '%')}</span></td>`; };
+    const badge = c.observed_passes < 20 ? ` <small class="sparse">Sparse: ${num(c.observed_passes)} passes</small>` : '';
+    return `<td class="${c.lean}"><b>${word}</b> <span>${c.lean === 'mixed' ? `${Math.round(c.jump)}% jump, ${Math.round(c.pass)}% pass` : (c.lean !== c.rawLean ? 'meet range crosses zero' : (c.lean === 'close' ? 'model too close' : 'model chose ' + c.lean) + ' in ' + Math.round(top) + '%')}</span>${badge}</td>`; };
   const rows = (ev) => DATA.PIT.filter((r) => r.ev === ev).map((r) => `<tr><th scope="row">${r.label}</th>${r.cells.map(cell).join('')}</tr>`).join('');
   $('pit').innerHTML = `<div><h2 id="pit-title">Missed? Jump again or pass</h2>
     <p><b>Usually jump.</b> In our model, passing looks most promising when only the next bar matters and a pole-vault bar rises 5 cm.</p>
@@ -59,6 +60,12 @@ function findings() {
         ' per 100. ' + (range ? '95% meet-resampled range ' + points(range[0]) +
         ' to ' + points(range[1]) + ' across ' + c.gap.meets + ' meets.' : 'Too few meets to estimate a range.');
       line.append(evidence);
+      if (c.observed_passes < 20) {
+        const warn = document.createElement('small');
+        warn.className = 'sparse-warn';
+        warn.textContent = 'Caution: only ' + num(c.observed_passes) + ' observed passes here; passing odds rest mainly on model extrapolation.';
+        line.append(warn);
+      }
       const trial = document.createElement('a');
       const rise = parseInt(row.label, 10);
       trial.href = '#meet/' + encode(rehearsal(row.ev, rise, i + 1));
@@ -85,7 +92,7 @@ function findings() {
   $('how-text').innerHTML = `<p>The chances come from ${num(F.attempts)} attempts on ${num(F.cards)} cards, in ${num(F.rounds)} championship rounds from ${F.first} to ${F.last}. They use the bars, the marks on the card so far, and whether a miss was carried up from a lower bar.</p>
     <p>We estimate every chance two ways. One lets jumpers tire as the attempts add up, the other does not. The numbers you see are the average. We name a side only when both agree and the gap is at least 4 in 100.</p>
 <p>The numbers are then corrected to match how often finalists really went on to clear a higher bar. The table tests this on finals from 2018 to 2026, using only what we knew up to 2017. It was off by about 2 to 5 in 100. That error is for each group’s average, not for the gap between jumping and passing. We have not shown that following the advice improves results. The site itself uses every year. The card separately resamples whole championships to see how the modeled jump-minus-pass gap varies across meets. It keeps both fitted models fixed, so the range cannot tell you what would happen to a particular athlete.</p>
-    <p>Athletes choose when to pass, and few do, so those who passed may differ from those who stayed.</p>`;
+    <p>Athletes choose when to pass, and few do: ${F.selection ? `overall passers went on to clear a higher bar ${F.selection.passLater}% of the time versus ${F.selection.jumpLater}% for repeat jumpers (prior cleared bar averaged ${F.selection.hjPassTop} m vs ${F.selection.hjJumpTop} m in high jump, ${F.selection.pvPassTop} m vs ${F.selection.pvJumpTop} m in pole vault)` : 'so those who passed may differ from those who stayed'}. The observational comparison cannot isolate causal treatment effects.</p>`;
   const E = { HJ: 'High jump', PV: 'Pole vault' };
   $('check').innerHTML = `<caption>Finals from 2018 to 2026: after a miss, how often athletes went on to clear a higher bar, in 100, against what we worked out.</caption><thead><tr><th>What they did</th><th>Real</th><th>Ours</th><th>Moments</th></tr></thead><tbody>${F.check.map((c) => `<tr><th scope="row">${E[c.ev]}, ${c.passed ? 'passed' : 'jumped again'}</th><td>${Math.round(c.real)}</td><td>${Math.round(c.ours)}</td><td>${num(c.n)}</td></tr>`).join('')}</tbody>`;
 }

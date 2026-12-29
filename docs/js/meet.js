@@ -128,7 +128,7 @@ export function meet(root, { PARAMS, announce, save }) {
     const open = s.bars.map((_, i) => i).filter((i) => i >= Math.min(st.at, L.length - 1) && i <= st.at + AHEAD), want = s.bars.findIndex((b) => b.text === s.goal);
     const target = open.includes(want) ? want : Math.min(st.at + 1, L.length - 1), mode = s.goal === 'best' ? 'best' : 'bar';
     put('form', `<h1>Your meet</h1><div class="form">${seg('ev', 'Event', s.ev, [['HJ', 'High jump'], ['PV', 'Pole vault']])}${seg('sex', 'Athlete', s.sex, [['W', 'Girls / women'], ['M', 'Boys / men']])}${seg('feet', 'Heights in', String(s.feet), [['false', 'Metres'], ['true', 'Feet and inches']])}
-      <div class="need">${seg('goal', 'What do you need?', mode, [['bar', 'Clear a certain bar'], ['best', 'Best height I can get']])}<label class="pickbar"${mode === 'best' ? ' hidden' : ''}><span>Target </span><select data-k="target">${open.map((i) => `<option value="${esc(s.bars[i].text)}"${i === target ? ' selected' : ''}>${L[i]}</option>`).join('')}</select></label></div></div>`);
+      <div class="need">${seg('goal', 'What do you need?', mode, [['bar', 'Clear a certain bar'], ['best', 'Best height I can get']])}<label class="pickbar"${mode === 'best' ? ' hidden' : ''}><span>Target </span><select data-k="target">${open.map((i) => `<option value="${esc(s.bars[i].text)}"${i === target ? ' selected' : ''}>${L[i]}</option>`).join('')}</select></label>${!st.out && st.at + 1 < L.length ? `<button type="button" class="countback-btn" data-k="countback" aria-pressed="${mode === 'bar' && target === st.at + 1}">Rival leads ${L[st.at]} on misses (aim ${L[st.at + 1]})</button>` : ''}</div></div>`);
     put('card', `<div class="mycard" style="--n:${L.length}" role="group" aria-label="Your card"><div class="names" aria-hidden="true"><span>Bar</span><span>Marks</span></div>${L.map((t, i) => {
       const c = s.cells[i], on = i === st.at && !st.out, can = choices(s.cells, i).length > 1;
       return `<div class="bar${on ? ' on' : ''}"><input data-k="h${i}" value="${error?.i === i ? esc(error.raw) : t}" aria-label="Bar ${i + 1} height" autocomplete="off" spellcheck="false"${error?.i === i ? ' aria-invalid="true" aria-describedby="err"' : ''}><button data-k="c${i}" ${can ? '' : 'disabled '}aria-label="${t}: ${say(c)}${can ? '. Tap to change' : ''}">${marks(c, i * 3 + 1)}${on ? '<i></i>' : ''}</button></div>`;
@@ -217,6 +217,9 @@ export function meet(root, { PARAMS, announce, save }) {
       const i = sel != null && sel < s.bars.length ? sel : s.bars.length - 1, cells = s.cells.toSpliced(i, 1);
       if (!legal(cells)) { error = { i: -1, text: `Taking out ${s.bars[i].text} would leave three misses in a row. Change its marks first.` }; return draw(); }
       sel = null; change({ bars: s.bars.toSpliced(i, 1), cells });
+    } else if (k === 'countback') {
+      const nextBar = s.bars[ask(s.cells, labels()).at + 1];
+      if (nextBar) change({ goal: nextBar.text });
     } else if (k === 'copy') {
       try { await navigator.clipboard.writeText(location.href.split('#')[0] + '#meet/' + encode(s)); copied = true; } catch { error = { i: -1, text: "This browser won't copy. Copy the page address instead." }; if (s.sample) save(encode(s)); }
       render();

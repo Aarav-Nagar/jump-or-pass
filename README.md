@@ -4,7 +4,7 @@
 
 [**Open the site**](https://aarav-nagar.github.io/jump-or-pass/) · [Full details](DETAILS.md)
 
-[Compare one miss with two](https://aarav-nagar.github.io/jump-or-pass/#findings/compare). Pick a rise, open a sample card and see the next decision before recording another miss. If the qualifying height changes, the card checks whether the call holds for the current bar and the next two. It does not infer places or ties. OpenAI Codex helped develop this comparison.
+[Compare one miss with two](https://aarav-nagar.github.io/jump-or-pass/#findings/compare). Pick a rise, open a sample card and see the next decision before recording another miss; cells with fewer than 20 observed passes carry an explicit sparse-sample warning. In Your meet, toggle the countback helper when a rival leads on fewer misses at the current bar, or check whether the call reverses if the qualifying height shifts. Added December 28 with OpenAI Codex.
 
 ![A real final: choose to jump again or pass](design/final/play-desktop.png)
 
