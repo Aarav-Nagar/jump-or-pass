@@ -34,7 +34,8 @@ def cell(ev, lo, hi, m):
     interval = gap['interval']
     crosses = raw in ('jump', 'pass') and (not interval or (
         interval[0] <= 0 if raw == 'jump' else interval[1] >= 0))
-    return dict(n=len(q), **s, lean='close' if crosses else raw, rawLean=raw, gap=gap)
+    return dict(n=len(q), observed_passes=int(q.passed.sum()), **s,
+                lean='close' if crosses else raw, rawLean=raw, gap=gap)
 
 pit = [dict(ev=ev, label=l, cells=[cell(ev, lo, hi, m) for m in (1, 2)]) for ev, l, lo, hi in (('HJ', '2 cm', 2, 2), ('HJ', '3 cm', 3, 3), ('HJ', '4 cm', 4, 4), ('HJ', '5 cm', 5, 5), ('PV', '5 cm', 5, 5), ('PV', '10 cm', 10, 10), ('PV', '15 cm or more', 15, 999))]
 real = json.loads((ROOT / 'data/adjust.json').read_text())['check']                  # finals from 2018, never used to fit

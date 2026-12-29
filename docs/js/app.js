@@ -19,7 +19,7 @@ function findings() {
     <p><b>Usually jump.</b> In our model, passing looks most promising when only the next bar matters and a pole-vault bar rises 5 cm.</p>
     <ol><li><b>Would clearing this bar move you up, or do you just want your best height?</b> Jump.</li>
     <li><b>Only the next bar would move you up?</b> Find how much higher it is, and your misses in a row.</li>
-    <li><b>It leans one way?</b> Use it as a starting point. If the athlete is hurt, check with the coach or trainer before attempting another jump.</li>
+    <li><b>Check the lean and the number of past passes.</b> Use the card as a starting point alongside how the athlete is jumping today.</li>
     <li><b>Too close, or mixed?</b> The numbers don’t settle it. Go with how the last attempt looked.</li></ol>
     <p><b>Misses carry over.</b> Pass after two misses and you get one try at the next bar.</p>
     <p class="note">Each answer is the one our model gave most often in past championship finals. It is not your chance of clearing the bar. A case was too close when the model gap was under 4 in 100 or the models disagreed. A table lean also needs support across meets. Pass advice is the least certain: only ${DATA.FACTS.passes} of ${DATA.FACTS.moments.toLocaleString('en-US')} moments were real passes. Not tested on school meets. Step not listed? This card doesn’t cover it.</p>
@@ -29,7 +29,7 @@ function findings() {
     <tbody><tr class="ev"><th colspan="3" scope="rowgroup">High jump</th></tr>${rows('HJ')}</tbody><tbody><tr class="ev"><th colspan="3" scope="rowgroup">Pole vault</th></tr>${rows('PV')}</tbody></table>`;
   const picker = document.createElement('div');
   picker.className = 'pit-read';
-  picker.innerHTML = '<label>Only the next bar counts. Pick the rise <select></select></label><p role="status"></p><aside>These are model decisions, not clearance odds. Only 536 of 10,694 decisions were actual passes. Not tested on school meets.</aside>';
+  picker.innerHTML = '<label>Only the next bar counts. Pick the rise <select></select></label><p role="status"></p><aside>The bars show how often the model preferred each choice. The observed counts show what athletes actually did. School meets have yet to be tested.</aside>';
   const select = picker.querySelector('select');
   DATA.PIT.forEach((r, i) => select.add(new Option((r.ev === 'HJ' ? 'High jump' : 'Pole vault') + ' · ' + r.label, i)));
   select.selectedIndex = DATA.PIT.findIndex(row => row.ev === 'HJ' && row.label === '4 cm');
@@ -40,7 +40,9 @@ function findings() {
       const title = document.createElement('strong');
       const call = c.lean === 'mixed' ? 'Mixed' : c.lean === 'close' ? 'Too close' : (c[c.lean] >= 60 ? 'Leans ' : 'Slight lean to ') + c.lean;
       title.textContent = call + ' · ' + (i ? 'Two misses · one try left' : 'One miss · two tries left') + ' if you pass';
-      line.append(title, c.n.toLocaleString('en-US') + ' past situations. Out of 100, the model favoured each option this often (rounded).');
+      const observed = Number.isInteger(c.observed_passes)
+        ? ` ${num(c.observed_passes)} actual passes and ${num(c.n - c.observed_passes)} repeat attempts.` : '';
+      line.append(title, `${num(c.n)} past situations.${observed}`);
       for (const [key, name] of [['jump','Jump'],['close','Too close'],['pass','Pass']]) {
         const bar = document.createElement('meter');
         bar.max = 100;
