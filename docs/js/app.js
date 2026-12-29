@@ -12,16 +12,17 @@ const P = play($('play-screen'), ctx), M = meet($('meet-screen'), ctx);
 /* What the cards show: every share as pen marks out of a hundred. A finding's unit reads "of ...". */
 function findings() {
   const num = (n) => n.toLocaleString('en'), F = DATA.FACTS;
-  const cell = (c) => { const top = c[c.lean], word = c.lean === 'close' ? 'Too close' : c.lean === 'mixed' ? 'Mixed' : (top >= 60 ? 'Leans ' : 'Slight lean to ') + c.lean;
-    return `<td class="${c.lean}"><b>${word}</b> <span>${c.lean === 'mixed' ? `${Math.round(c.jump)}% jump, ${Math.round(c.pass)}% pass` : Math.round(top) + '% of cases'}</span></td>`; };
+  const cell = (c) => { const top = c[c.rawLean], word = c.lean === 'close' ? 'Too close' : c.lean === 'mixed' ? 'Mixed' : (top >= 60 ? 'Leans ' : 'Slight lean to ') + c.lean;
+    return `<td class="${c.lean}"><b>${word}</b> <span>${c.lean === 'mixed' ? `${Math.round(c.jump)}% jump, ${Math.round(c.pass)}% pass` : (c.lean !== c.rawLean ? 'meet range crosses zero' : (c.lean === 'close' ? 'model too close' : 'model chose ' + c.lean) + ' in ' + Math.round(top) + '%')}</span></td>`; };
   const rows = (ev) => DATA.PIT.filter((r) => r.ev === ev).map((r) => `<tr><th scope="row">${r.label}</th>${r.cells.map(cell).join('')}</tr>`).join('');
   $('pit').innerHTML = `<div><h2 id="pit-title">Missed? Jump again or pass</h2>
+    <p><b>Usually jump.</b> In our model, passing looks most promising when only the next bar matters and a pole-vault bar rises 5 cm.</p>
     <ol><li><b>Would clearing this bar move you up, or do you just want your best height?</b> Jump.</li>
     <li><b>Only the next bar would move you up?</b> Find how much higher it is, and your misses in a row.</li>
-    <li><b>It leans one way?</b> Start there. Change it if the athlete is hurt or worn out.</li>
+    <li><b>It leans one way?</b> Use it as a starting point. If the athlete is hurt, check with the coach or trainer before attempting another jump.</li>
     <li><b>Too close, or mixed?</b> The numbers don’t settle it. Go with how the last attempt looked.</li></ol>
     <p><b>Misses carry over.</b> Pass after two misses and you get one try at the next bar.</p>
-    <p class="note">Each answer is the one our model gave most often in past championship finals. It is not your chance of clearing the bar. Too close means a gap under 4 in 100, or our two versions of the model disagreed. Pass advice is the least certain: only ${DATA.FACTS.passes} of ${DATA.FACTS.moments.toLocaleString('en-US')} moments were real passes. Not tested on school meets. Step not listed? This card doesn’t cover it.</p>
+    <p class="note">Each answer is the one our model gave most often in past championship finals. It is not your chance of clearing the bar. A case was too close when the model gap was under 4 in 100 or the models disagreed. A table lean also needs support across meets. Pass advice is the least certain: only ${DATA.FACTS.passes} of ${DATA.FACTS.moments.toLocaleString('en-US')} moments were real passes. Not tested on school meets. Step not listed? This card doesn’t cover it.</p>
     <p class="url">aarav-nagar.github.io/jump-or-pass</p>
     <p class="tools"><button type="button" id="pit-print">Print this card</button> <a href="#meet">Work out your own card</a></p></div>
     <table><thead><tr><th scope="col">Next bar is higher by</th><th scope="col">1 miss</th><th scope="col">2 misses</th></tr></thead>
@@ -39,7 +40,7 @@ function findings() {
       const title = document.createElement('strong');
       const call = c.lean === 'mixed' ? 'Mixed' : c.lean === 'close' ? 'Too close' : (c[c.lean] >= 60 ? 'Leans ' : 'Slight lean to ') + c.lean;
       title.textContent = call + ' · ' + (i ? 'Two misses · one try left' : 'One miss · two tries left') + ' if you pass';
-      line.append(title, c.n.toLocaleString('en-US') + ' past situations. Out of 100, the model favored each option this often (rounded).');
+      line.append(title, c.n.toLocaleString('en-US') + ' past situations. Out of 100, the model favoured each option this often (rounded).');
       for (const [key, name] of [['jump','Jump'],['close','Too close'],['pass','Pass']]) {
         const bar = document.createElement('meter');
         bar.max = 100;
@@ -49,6 +50,13 @@ function findings() {
         mark.append(name, bar, c[key] > 0 && c[key] < 1 ? '<1' : String(Math.round(c[key])));
         line.append(mark);
       }
+      const evidence = document.createElement('small');
+      const points = n => (n > 0 ? '+' : '') + n.toFixed(1);
+      const range = c.gap.interval;
+      evidence.textContent = 'Predicted clearances, jump minus pass: ' + points(c.gap.mean) +
+        ' per 100. ' + (range ? '95% meet-resampled range ' + points(range[0]) +
+        ' to ' + points(range[1]) + ' across ' + c.gap.meets + ' meets.' : 'Too few meets to estimate a range.');
+      line.append(evidence);
       const trial = document.createElement('a');
       const rise = parseInt(row.label, 10);
       trial.href = '#meet/' + encode(rehearsal(row.ev, rise, i + 1));
@@ -74,7 +82,7 @@ function findings() {
     <div class="bars">${f.bars.map((b) => `<div class="fig"><p><b>${b.label}</b> <strong>${Math.round(b.value)} in 100</strong> <span>${num(b.n)} moments</span></p><i style="--v:${b.value}"></i></div>`).join('')}</div></section>`).join('');
   $('how-text').innerHTML = `<p>The chances come from ${num(F.attempts)} attempts on ${num(F.cards)} cards, in ${num(F.rounds)} championship rounds from ${F.first} to ${F.last}. They use the bars, the marks on the card so far, and whether a miss was carried up from a lower bar.</p>
     <p>We estimate every chance two ways. One lets jumpers tire as the attempts add up, the other does not. The numbers you see are the average. We name a side only when both agree and the gap is at least 4 in 100.</p>
-<p>The numbers are then corrected to match how often finalists really went on to clear a higher bar. The table tests this on finals from 2018 to 2026, using only what we knew up to 2017. It was off by about 2 to 5 in 100. The site itself uses every year.</p>
+<p>The numbers are then corrected to match how often finalists really went on to clear a higher bar. The table tests this on finals from 2018 to 2026, using only what we knew up to 2017. It was off by about 2 to 5 in 100. That error is for each group’s average, not for the gap between jumping and passing. We have not shown that following the advice improves results. The site itself uses every year. The card separately resamples whole championships to see how the modeled jump-minus-pass gap varies across meets. It keeps both fitted models fixed, so the range cannot tell you what would happen to a particular athlete.</p>
     <p>Athletes choose when to pass, and few do, so those who passed may differ from those who stayed.</p>`;
   const E = { HJ: 'High jump', PV: 'Pole vault' };
   $('check').innerHTML = `<caption>Finals from 2018 to 2026: after a miss, how often athletes went on to clear a higher bar, in 100, against what we worked out.</caption><thead><tr><th>What they did</th><th>Real</th><th>Ours</th><th>Moments</th></tr></thead><tbody>${F.check.map((c) => `<tr><th scope="row">${E[c.ev]}, ${c.passed ? 'passed' : 'jumped again'}</th><td>${Math.round(c.real)}</td><td>${Math.round(c.ours)}</td><td>${num(c.n)}</td></tr>`).join('')}</tbody>`;

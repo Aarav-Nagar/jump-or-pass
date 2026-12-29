@@ -110,14 +110,32 @@
      "jump": 12.6,
      "close": 60.8,
      "pass": 26.6,
-     "lean": "close"
+     "lean": "close",
+     "rawLean": "close",
+     "gap": {
+      "meets": 81,
+      "mean": -1.01,
+      "interval": [
+       -1.32,
+       -0.68
+      ]
+     }
     },
     {
      "n": 643,
      "jump": 12.8,
      "close": 84.6,
      "pass": 2.6,
-     "lean": "close"
+     "lean": "close",
+     "rawLean": "close",
+     "gap": {
+      "meets": 79,
+      "mean": 0.37,
+      "interval": [
+       0.1,
+       0.63
+      ]
+     }
     }
    ]
   },
@@ -130,14 +148,32 @@
      "jump": 27.4,
      "close": 63.6,
      "pass": 8.9,
-     "lean": "close"
+     "lean": "close",
+     "rawLean": "close",
+     "gap": {
+      "meets": 93,
+      "mean": 1.03,
+      "interval": [
+       0.71,
+       1.36
+      ]
+     }
     },
     {
      "n": 973,
      "jump": 24.9,
      "close": 74.8,
      "pass": 0.3,
-     "lean": "close"
+     "lean": "close",
+     "rawLean": "close",
+     "gap": {
+      "meets": 93,
+      "mean": 1.89,
+      "interval": [
+       1.61,
+       2.18
+      ]
+     }
     }
    ]
   },
@@ -150,14 +186,32 @@
      "jump": 61.1,
      "close": 38.9,
      "pass": 0.0,
-     "lean": "jump"
+     "lean": "jump",
+     "rawLean": "jump",
+     "gap": {
+      "meets": 81,
+      "mean": 5.06,
+      "interval": [
+       4.35,
+       5.79
+      ]
+     }
     },
     {
      "n": 356,
      "jump": 45.8,
      "close": 54.2,
      "pass": 0.0,
-     "lean": "close"
+     "lean": "close",
+     "rawLean": "close",
+     "gap": {
+      "meets": 74,
+      "mean": 4.27,
+      "interval": [
+       3.7,
+       4.88
+      ]
+     }
     }
    ]
   },
@@ -170,14 +224,32 @@
      "jump": 80.0,
      "close": 20.0,
      "pass": 0.0,
-     "lean": "jump"
+     "lean": "jump",
+     "rawLean": "jump",
+     "gap": {
+      "meets": 75,
+      "mean": 8.82,
+      "interval": [
+       7.66,
+       10.11
+      ]
+     }
     },
     {
      "n": 180,
      "jump": 59.4,
      "close": 40.6,
      "pass": 0.0,
-     "lean": "jump"
+     "lean": "jump",
+     "rawLean": "jump",
+     "gap": {
+      "meets": 50,
+      "mean": 7.09,
+      "interval": [
+       5.51,
+       9.0
+      ]
+     }
     }
    ]
   },
@@ -190,14 +262,32 @@
      "jump": 11.3,
      "close": 37.6,
      "pass": 51.1,
-     "lean": "pass"
+     "lean": "pass",
+     "rawLean": "pass",
+     "gap": {
+      "meets": 84,
+      "mean": -2.56,
+      "interval": [
+       -3.16,
+       -1.99
+      ]
+     }
     },
     {
      "n": 891,
      "jump": 5.7,
      "close": 40.6,
      "pass": 53.6,
-     "lean": "pass"
+     "lean": "pass",
+     "rawLean": "pass",
+     "gap": {
+      "meets": 84,
+      "mean": -2.5,
+      "interval": [
+       -2.82,
+       -2.18
+      ]
+     }
     }
    ]
   },
@@ -210,14 +300,32 @@
      "jump": 45.1,
      "close": 25.4,
      "pass": 29.5,
-     "lean": "mixed"
+     "lean": "mixed",
+     "rawLean": "mixed",
+     "gap": {
+      "meets": 88,
+      "mean": 2.61,
+      "interval": [
+       1.72,
+       3.49
+      ]
+     }
     },
     {
      "n": 719,
      "jump": 28.4,
      "close": 52.0,
      "pass": 19.6,
-     "lean": "close"
+     "lean": "close",
+     "rawLean": "close",
+     "gap": {
+      "meets": 85,
+      "mean": 1.14,
+      "interval": [
+       0.51,
+       1.8
+      ]
+     }
     }
    ]
   },
@@ -230,14 +338,32 @@
      "jump": 75.4,
      "close": 14.3,
      "pass": 10.3,
-     "lean": "jump"
+     "lean": "jump",
+     "rawLean": "jump",
+     "gap": {
+      "meets": 73,
+      "mean": 9.19,
+      "interval": [
+       7.89,
+       10.62
+      ]
+     }
     },
     {
      "n": 214,
      "jump": 57.9,
      "close": 40.2,
      "pass": 1.9,
-     "lean": "jump"
+     "lean": "jump",
+     "rawLean": "jump",
+     "gap": {
+      "meets": 59,
+      "mean": 4.97,
+      "interval": [
+       3.85,
+       6.25
+      ]
+     }
     }
    ]
   }
