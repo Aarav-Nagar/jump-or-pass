@@ -58,7 +58,8 @@ export function tally(p, seed = 0, delay = null) {
 export function counts(v, now, next, target, { choice = '', delay = null } = {}) {
   const fig = (k, name, sub, seed) => `<figure class="${k === choice ? 'mine' : ''}"><figcaption><b>${name}: ${v[k] < 1 ? 'fewer than 1' : v[k]} in 100</b> <span>${sub}</span></figcaption>${tally(v[k], seed, delay)}</figure>`;
   const end = v.first ? 'get a height' : `clear ${target} or higher`;
-  return `<div class="counts">${fig('jump', 'Jump', `jump at ${now} and ${end}`, 0)}${fig('pass', 'Pass', `skip ${now} and ${end}`, 9)}</div>`;
+  const afterPass = !v.first && target === now ? `clear ${next} or higher` : end;
+  return `<div class="counts">${fig('jump', 'Jump', `jump at ${now} and ${end}`, 0)}${fig('pass', 'Pass', `skip ${now} and ${afterPass}`, 9)}</div>`;
 }
 
 /**

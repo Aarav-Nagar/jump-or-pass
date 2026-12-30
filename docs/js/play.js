@@ -15,14 +15,40 @@ function standing(cells, at) {
   return [b, b < 0 ? 0 : miss(cells[b]), all];
 }
 
+// Rewind to the choice. Use only marks already written at the time.
+// A new target is a different question about the same field, not a new result.
+export function replayGoals(params, moment) {
+  const { at, key, heights, before } = moment;
+  return [at, at + 1].map(i =>
+    verdict(params, key, heights, before, at, { type: 'reach', i }));
+}
+
+function comparison(moment, calls, choice, active) {
+  const { at, heights } = moment, labels = heights.map(fmt);
+  const v = calls[active], [here, next] = labels.slice(at, at + 2);
+  const headline = sentence(v, labels[v.goal.i], { past: true });
+  const different = calls[0].side !== calls[1].side;
+  const hint = !different ? (v.side === 'close' ? 'Both targets are too close to call.' : 'The call holds for both targets.') :
+    calls.some(c => c.side === 'close') ? 'Only one target gives a clear call.' : 'The better choice flips with the target.';
+  const buttons = [here, next].map((label, i) =>
+    `<button data-goal="${i}" aria-pressed="${i === active}">${label} m</button>`).join('');
+  return `<div class="answer">
+    <div class="replay-goal" role="group" aria-label="Minimum height to clear">
+      <b>Clear at least</b> ${buttons}<span>${hint}</span>
+    </div>
+    <h1>${headline}</h1>
+    <p>${doubt(v)} ${why(labels, at, v.left, v.goal)}</p></div>
+    ${counts(v, here, next, labels[v.goal.i], { choice, delay: 0 })}`;
+}
+
 export function play(root, { MOMENTS, PARAMS, announce, go, phone }) {
-  let n = 0, choice = null, lock = 0;
-  const show = (id) => { const i = MOMENTS.findIndex((m) => m.id === id); if (i >= 0 && i !== n) { n = i; choice = null; } render(); };
+  let n = 0, choice = null, target = 1, lock = 0;
+  const show = (id) => { const i = MOMENTS.findIndex((m) => m.id === id); if (i >= 0 && i !== n) { n = i; choice = null; target = 1; } render(); };
 
   function render() {
     const m = MOMENTS[n], { at } = m, hs = m.heights, now = fmt(hs[at]), next = fmt(hs[at + 1]), done = !!choice, small = phone.matches;
     const here = m.before[at].split('x').length - 1, miss = attempts(m.before).miss, left = 3 - miss, one = left === 1;
-    const v = done ? verdict(PARAMS, m.key, hs, m.before, at, { type: 'reach', i: at + 1 }) : null;
+    const calls = done ? replayGoals(PARAMS, m) : null;
 
     // which bars fit: all on a laptop; on a phone the ones near the decision
     const used = done ? Math.max(at + 2, ...[m.after, ...m.field.map((f) => f.cells)].map((c) => c.findLastIndex((x) => x) + 1)) : small ? at + 2 : hs.length;
@@ -62,12 +88,11 @@ export function play(root, { MOMENTS, PARAMS, announce, go, phone }) {
     const status = here === miss ? `You have missed ${now} ${times(here)}.` : `You have missed ${now} ${times(here)}, and brought ${miss - here === 1 ? 'a miss' : 'two misses'} with you.`;
     const same = choice === m.did, verb = { jump: 'jumped', pass: 'passed' };
     const goNext = n + 1 < MOMENTS.length ? `Next: ${MOMENTS[n + 1].athlete}` : 'Fill in your own card';
-    const text = done ? sentence(v, next, { past: true }) : '';
+    const text = done ? sentence(calls[target], fmt(hs[at + target]), { past: true }) : '';
     root.className = done ? 'play done' : 'play asking';
     root.innerHTML = `<div class="event"><span>${SEX[m.sex]} ${EV[m.event]}, ${m.meet}</span>
         <label>Moment <select data-pick>${MOMENTS.map((q, i) => `<option value="${q.id}"${i === n ? ' selected' : ''}>${i + 1} of ${MOMENTS.length}, ${q.short}</option>`).join('')}</select></label></div>` + (done
-      ? `<div class="answer"><h1>${text}</h1><p>${doubt(v)} ${why(hs.map(fmt), at, left, v.goal)}</p></div>
-        ${counts(v, now, next, next, { choice, delay: 0 })}
+      ? `<div class="replay-result">${comparison(m, calls, choice, target)}</div>
         <div class="did"><div><h2>You ${verb[choice]}. ${same ? `So did ${m.short}.` : `${m.short} ${verb[m.did]}.`}</h2><p>${m.note}</p></div><div class="dock"><button class="solid" data-next>${goNext}</button></div></div>
         ${legend()}${sheet}
         <p class="fine">${from ? `Bars below ${fmt(hs[from])} are left off. ` : ''}${m.left ? m.left + ' ' : ''}${m.source ? `Results: <a href="${m.source}">source page</a>.` : ''}</p>`
@@ -77,10 +102,20 @@ export function play(root, { MOMENTS, PARAMS, announce, go, phone }) {
   }
 
   root.addEventListener('click', (e) => {
+    const toggle = e.target.closest('button[data-goal]');
+    if (toggle && choice) {
+      const m = MOMENTS[n], calls = replayGoals(PARAMS, m);
+      target = Number(toggle.dataset.goal);
+      const result = root.querySelector('.replay-result');
+      result.innerHTML = comparison(m, calls, choice, target);
+      result.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+      announce(result.querySelector('h1').textContent);
+      return;
+    }
     const b = e.target.closest('button'); if (!b || performance.now() < lock) return;
     lock = performance.now() + 450; // Next sits where Jump and Pass were: a double tap must not skip the answer
     if (b.dataset.c) {
-      choice = b.dataset.c; const m = MOMENTS[n], text = render(); scrollTo(0, 0);
+      choice = b.dataset.c; target = 1; const m = MOMENTS[n], text = render(); scrollTo(0, 0);
       announce(`${text} You ${choice === 'jump' ? 'jumped' : 'passed'}. ${m.short} ${m.did === 'jump' ? 'jumped' : 'passed'}.`); root.querySelector('[data-next]').focus({ preventScroll: true });
     } else if ('next' in b.dataset) { if (n + 1 < MOMENTS.length) go('play/' + MOMENTS[n + 1].id); else go('meet'); }
   });

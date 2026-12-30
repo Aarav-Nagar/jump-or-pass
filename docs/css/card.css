@@ -146,6 +146,11 @@ select{height:44px;padding:0 10px;border:1.5px solid var(--ink);border-radius:3p
 .solid:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 
 /* the answer */
+.replay-result{display:contents}
+.replay-goal{display:flex;align-items:center;flex-wrap:wrap;gap:5px 9px;margin-bottom:10px}
+.replay-goal button{padding:7px 10px;min-height:40px;border:1px solid var(--ink);font:inherit;color:var(--ink);background:var(--paper)}
+.replay-goal button[aria-pressed=true]{color:var(--paper);background:var(--ink)}
+.replay-goal span{font-size:16px}
 .answer{padding:10px 0 0 10px}
 .answer h1{text-wrap:balance}
 .answer p{margin-top:8px;font-size:18px;max-width:62em}
